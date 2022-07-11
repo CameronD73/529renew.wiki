@@ -9,8 +9,8 @@ Edit this page as you see fit; this wiki uses [Markdown](https://help.github.com
 Aside from the fact 
 
 ## Migration issues
-* Issues regarding the [Database]
-* [User settings]
+* Issues regarding the [Database](Database)
+* [User settings](User Settings)
 
 ## development plan
-* [Unused code] that can be removed.
+* [Unused code](Unused Code) that can be removed.
