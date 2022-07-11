@@ -20,3 +20,4 @@ This code development started with modifications to add a delay between each req
 ## development plan
 * [Unused code](Unused-Code) that are proposed to be removed.
 * [User settings](User-Settings)
+* proposed [schema changes for V3](DB-Schema-changes)
