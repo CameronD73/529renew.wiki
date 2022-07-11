@@ -10,7 +10,7 @@ Aside from the fact
 
 ## Migration issues
 * Issues regarding the [Database](Database)
-* [User settings](User Settings)
+* [User settings](User-Settings)
 
 ## development plan
-* [Unused code](Unused Code) that can be removed.
+* [Unused code](Unused-Code) that can be removed.
