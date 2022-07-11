@@ -23,14 +23,14 @@ Another option is that they are saved in the database itself for backup/portabil
 
 ## generic functions
 were stored in the background page and accessed via the `chrome.extension.getBackgroundPage().function(args)`.
-Even if this does reload the worker script (docs are rather vague on this), I suspect it will still suffer from the other problems detailed in relation to database, for those functions accessing the DB. 
+Even if this does reload the worker script (docs are rather vague on this), I suspect it will still suffer from the other problems detailed in relation to database (for those functions accessing the DB). 
 
 Many of them are used only in the results presentation page and can simply be moved into that supporting code. Others can be duplicated as required.
 
 ## Database operations
 The worker scope is more limited that the previous window scope of the background page and for example has *no access to the WebSQL interface* (There is supposed to be a `workerUtils` scope but that was either never implemented or has been removed).
 
-### Some options:
+Some options to get around this problem are:
 * the worker script creates a _transient_ page/tab that handles the DB processes. A _transient _page could be kept in the background rather than flashing up each time, although it would require creation/destruction on every DB transaction, along with reopening DB access for every transaction. This seems to be the direction a direct port would take, but it seems nasty and horribly inefficient.
 * the worker script creates a _persistent_ page/tab that handles the DB processes.  A persistent page seems ugly, with a blank tab hanging around all the time. 
 * the current page that presents results and provides export capabilties could also handle the DB request messages.  It would have to be fired up automatically and cope with accidentally being shut down or, worse still, duplicated.
