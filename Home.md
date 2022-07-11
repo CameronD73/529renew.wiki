@@ -15,8 +15,8 @@ Some users have reported success with installing the suggested "Privacy Pass", b
 This code development started with modifications to add a delay between each request to reduce the load on the server.
 
 ## Migration issues
-* Issues regarding the [Database](Database)
-* [User settings](User-Settings)
+* Issues regarding the [changes around manifest V3](Migration-and-Database)
 
 ## development plan
 * [Unused code](Unused-Code) that are proposed to be removed.
+* [User settings](User-Settings)
