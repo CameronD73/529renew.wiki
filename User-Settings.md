@@ -1,1 +1,3 @@
-nothing here yet
+* delay between web requests (default 2 seconds)
+* rounding of base-pair addresses. The original code rounds to the nearest million in order to match early output from 23 and me. This is discarding significant information, so the default is no rounding, but can be adjusted if required back to the original.
+* rounding of centiMorgan values - now rounds by default to 2 decimal places, purely for appearances. It also stops output files being padded out with numbers that are meaningless.
