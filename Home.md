@@ -3,7 +3,7 @@
 This page was created initially for communication of notes regarding development of the version 3 extension.
 
 
-Edit this page as you see fit; this wiki uses [Markdown](https://help.github.com/articles/github-flavored-markdown/) syntax, not HTML. To add a new page, reference it within brackets, e.g.: [SamplePage].
+Edit this page as you see fit, preferably using [Markdown](https://help.github.com/articles/github-flavored-markdown/) syntax, not HTML. To add a new page, reference it within brackets, e.g.: [SamplePage] and then use parenthesis to name the new page.  You will see plenty of examples when you edit this page.
 
 ## Manifest version 2 problems
 The V2 extension will stop working for everybody in early 2023, according to the Chromium development timetable.
