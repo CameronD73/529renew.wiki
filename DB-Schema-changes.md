@@ -94,3 +94,13 @@ CREATE UNIQUE INDEX IF NOT EXISTS "ibssegs_ids_chromosomes_segs" ON "ibdsegs" (
 ```
 
 # proposed new schema 
+We should take this opportunity to modify the database where improvements can be made and reduncancies removed.
+## Issues
+* Code could be much simplified if the UID is stored simply as a text string and a separate primary key created for the idalias table (aliased to ROWID).  This can then be used as the single integer key for each tester 1 and 2 in the segment table.
+* is `company_id` any use?
+* `build` number - build 37 has been the only one used for a long time - we leave in the field in case they ever decide to update to the last decade's standard reference genome, but I would propose removing any build-36 support and not reimporting those segments.
+### Phase, Relationship and Comments (Ancestors)
+* I don't clearly understand how `phase` and `relationship` fields are intended to be used in the segment table.  They are entered manually into the boxes when displayMode is set to _Edit phasing and Ancestors_. However, they really only make sense when this DB applies to only a single DNA tester. Consider - I manage two profiles: mine and my mother's. A person who matches my mother's paternal side will be phased *M* for me but *P* for my mother's kit. To do this unambiguously would probably need a separate table in the database.
+* `phase` is available in some cases from 23 and me (when either parent has tested). 529 code does not collect this data, even though it is available on the original page.  (However I don't know how to access it).
+* `Notes` that you may have attached to matches are available and could be saved to comments but are not.
+* both `phase` and `notes` are available in the csv download from 23 and me, so there is less need for 529 to collect them as well. `relationship`s (as well as `phase` and `notes` are much better handled in GDAT, so if that is the only purpose for these fields then it is much better to ignore them. Or even remove them.
