@@ -37,3 +37,9 @@ Some options to get around this problem are:
 * each page could have its own access to the DB. The sqlite3 code can handle multithreaded access through a locking mechanism. This has what seems to be a fatal problem, in that the database is tied to the `origin` of the page. This means some pages use the db in the context of the extension, while others (e.g. the 'DNA relatives' page) use a db in the context of the 23 and me web site -_ the content scripts have** no access** to the extension db._
 
 Some experimentation between the second and third options may be required to determine the least undesirable way to make it work.
+### Other possibilities
+The supported storage API, [indexedDB](https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API) is available in  different scopes, both worker script and windows.
+* it still has the same "same origin" policy as webSQL, which means content scripts and extension pages cannot access the same database.
+* it also has the same transient life issue if the worker script was the data assess portal: needing to repoen the connection for every transaction
+* with no SQL it would be a bit of a nightmare recoding for the display routines, but should be OK if we restricted the new code to just providing CSV output files.
+* there are 3rd party SQL API layers ([jsStore](https://jsstore.net/) in conjunction with [sqlWeb](https://github.com/ujjwalguptaofficial/sqlweb) ) that can work with indexedDB, but it is nothing like a plug-in replacement for the current webSQL and looks like a major rewrite would be needed.
