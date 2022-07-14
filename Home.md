@@ -5,6 +5,9 @@ This page was created initially for communication of notes regarding development
 
 Edit this page as you see fit, preferably using [Markdown](https://help.github.com/articles/github-flavored-markdown/) syntax, not HTML. To add a new page, reference it within brackets, e.g.: [SamplePage] and then use parenthesis to name the new page.  You will see plenty of examples when you edit this page.
 
+## installing interim Manifest V2
+There are [some notes on installing a test version of manifest V2](Installing-manifest-V2-code)
+
 ## Manifest version 2 problems
 The V2 extension will stop working for everybody in early 2023, according to the Chromium development timetable.
 It has already been removed for the Chrome Store (for unknown reasons) and does not work for some users.
