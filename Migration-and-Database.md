@@ -23,7 +23,7 @@ Another option is that they are saved in the database itself for backup/portabil
 
 ## generic functions
 were stored in the background page and accessed via the `chrome.extension.getBackgroundPage().function(args)`.
-Even if this does reload the worker script (docs are rather vague on this), I suspect it will still suffer from the other problems detailed in relation to database (for those functions accessing the DB). 
+~~Even if this does reload the worker script (docs are rather vague on this), I suspect it will still suffer from the other problems detailed in relation to database (for those functions accessing the DB).~~ [Manifest V3 migration checklist](https://developer.chrome.com/docs/extensions/mv3/mv3-migration-checklist/) states that *The adoption of service workers in Manifest V3 isn't compatible with methods like `chrome.runtime.getBackgroundPage()`, `chrome.extension.getBackgroundPage()` ...*
 
 Many of them are used only in the results presentation page and can simply be moved into that supporting code. Others can be duplicated as required.
 
