@@ -26,7 +26,8 @@ It will also reduce the chance of any conflicts between this version of the code
 * find the "load unpacked" button
 * locate the folder you have just unpacked and select it.
 * you should see the alert popup saying it has created a new 529 database.
-* the extension info will report "errors" - clicking on "Errors" shouyld tell you only that manifest V2 is deprecated. Feel free to clear that error.
+* the extension info will report "errors" - clicking on "Errors" should tell you only that manifest V2 is deprecated. Feel free to clear or ignore  that error.
+* __Note__: the info box for the extension will show a random string of letters as the extension's ID. Take a note of this, as it will appear later in the folder name for the database.
 ### copy over old database.
 * the new version has no access to the old database, so you need to locate them and copy over
 * Have both browser profiles open (the one where the original 529andYou extension was installed as well as the new one.)
