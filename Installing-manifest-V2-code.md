@@ -10,7 +10,7 @@ The code was unpacked from the 529andYou extension, version 3.3.0, and then modi
 * save to CSV always includes the 23 and me ID code (using shift when you click now makes no difference)
 
 ## Installation
-These notes were developed under Windows-10
+These notes were developed under Windows-10. I don't know about MacOS.
 
 ### create a new profile
 This is_ highly recommended_ - it will isolate the extension completely from all other extensions and your personal data in your normal profile.
@@ -18,4 +18,17 @@ It will also reduce the chance of any conflicts between this version of the code
 * click on profile icon and _add profile_
 * avoid any steps of creating new accounts (Google or Microsoft)
 * choose a colour scheme to make it clear it is not your normal profile.
-* 
+* You should rename the profile to something useful, like "529interim", Click on profile icon to customize profile, then in Chrome use the pencil icon to "customize profile"; in Edge  ->"manage profile settings" then the 3 dots near "sign in.." to edit settings
+### install extension
+* unzip the V2 extension into a folder 
+* go to settings-> extensions in your browser.  fastest way to to just type `chrome://extensions/`  `edge://extensions/` into the address bar.
+* enable "developer mode"
+* find the "load unpacked" button
+* locate the folder you have just unpacked and select it.
+* you should see the alert popup saying it has created a new 529 database.
+* the extension info will report "errors" - clicking on "Errors" shouyld tell you only that manifest V2 is deprecated. Feel free to clear that error.
+### copy over old database.
+* the new version has no access to the old database, so you need to locate them and copy over
+* Have both browser profiles open (the one where the original 529andYou extension was installed as well as the new one.)
+* type  `chrome://version` or  `edge://version` in your address bar, and you should see, a few lines down "Profile path"
+* shut down all copies of your browser to ensure the DB files are not locked.
