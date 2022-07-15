@@ -31,4 +31,5 @@ It will also reduce the chance of any conflicts between this version of the code
 * the new version has no access to the old database, so you need to locate them and copy over
 * Have both browser profiles open (the one where the original 529andYou extension was installed as well as the new one.)
 * type  `chrome://version` or  `edge://version` in your address bar, and you should see, a few lines down "Profile path"
+* The last folder in this path will be either "Default" or "Profile 1" or some other number. Note that the _number _might be on the following line.
 * shut down all copies of your browser to ensure the DB files are not locked.
