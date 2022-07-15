@@ -9,7 +9,7 @@ Edit this page as you see fit, preferably using [Markdown](https://help.github.c
 There are [some notes on installing a test version of manifest V2](Installing-manifest-V2-code).
 
 ## Save your data
-Export your data from the old database, choose All users, All chromosomes and  ___use Alt-click___ ont the save CSV to get all the database contents. This will only export build 37 results.  There is no plan to process build 36.
+Export your data from the old database, choose All users, All chromosomes and  ___use Alt-click___ on the "save CSV" to get all the database contents. This will only export build 37 results.  There is no plan to process build 36.
 
 If you cannot install the interim V2 manifest and export your file to CSV there is another solution. Follow those instructions as far as saving your database.  Then ask us for more details, either raise an issue here, or post to the GDAT facebook group.
 
