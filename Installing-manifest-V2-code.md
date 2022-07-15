@@ -32,4 +32,21 @@ It will also reduce the chance of any conflicts between this version of the code
 * Have both browser profiles open (the one where the original 529andYou extension was installed as well as the new one.)
 * type  `chrome://version` or  `edge://version` in your address bar, and you should see, a few lines down "Profile path"
 * The last folder in this path will be either "Default" or "Profile 1" or some other number. Note that the _number _might be on the following line.
+* Copy and paste the two paths into a text file to use later
 * shut down all copies of your browser to ensure the DB files are not locked.
+* paste the first path into a windows explorer address bar and press enter, for example...
+
+* from there, browse to a folder named `databases` and under that look for a __folder__ containing the database. Often there is only one.
+* > it is NOT Databases.db (that is a database listing information about all the databases used in this profile.
+* > for the original extension the folder will be named `chrome-extension_nekcpognkifhchlmgddjajmaiplidfhn_0`
+* > for the interim copy you have just installed it will be something similar but that last part will be randomly different
+* > the database itself will be in that folder and named simply with a number and no extension, quite likely it will be just "1" or "2"
+* > the newly created empty database file should be 60kB in size, while your working version is likely to be some to many MB depending how long you have been collecting data.
+* > Having identified the old database file, copy it somewhere safe. And make a backup.
+* Now you need to ___copy___ the big database file over the top of the newly created one. The database file needs to end up in the new profile and have the same name as the freshly created one, which is almost certainly "1".
+
+After all this, you should be able to browse to 23 and me, relatives page, pick a match, and open the page to export a csv file.
+
+### in case of problems
+The only critical part is saving your old db file. If something goes wrong with the new one then you can simply remove the extension, restart browser and add it in again to recreate a blank database. (This time it might be named "2").
+
