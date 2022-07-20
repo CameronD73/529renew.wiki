@@ -1,4 +1,4 @@
-**Disclaimer**: these notes are written by people interested in the application of the extension and whose understanding of javascript programming in this context ranges from "not much" to "even less".  Some of the statements made here may well be quite wrong.
+**Disclaimer**: these notes are written by people interested in the use of the extension and whose understanding of javascript programming in this context ranges from "not much" to "even less".  Some of the statements made here may well be quite wrong. Learning via the deep end...
 
 This page was created initially for communication of notes regarding development of the version 3 extension.
 
