@@ -5,7 +5,12 @@ This page was created initially for communication of notes regarding development
 
 Edit this page as you see fit, preferably using [Markdown](https://help.github.com/articles/github-flavored-markdown/) syntax, not HTML. To add a new page, reference it within brackets, e.g.: [SamplePage] and then use parenthesis to name the new page.  You will see plenty of examples when you edit this page.
 
-## installing interim Manifest V2
+## installing Manifest V2
+### original version 3.3.0.0
+An archive of the original extension page can still be seen at [https://www.crx4chrome.com/extensions/nekcpognkifhchlmgddjajmaiplidfhn/ Crx4Chrome.com](https://www.crx4chrome.com/extensions/nekcpognkifhchlmgddjajmaiplidfhn/)
+and the crx extension file can be downloaded from there.
+However, neither Chrome nor Edge permit installing of the crx file even in developer mode and after you click through the warnings.
+### interim modified code
 There are [some notes on installing a test version of manifest V2](Installing-manifest-V2-code).
 
 ## Save your data
