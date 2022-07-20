@@ -7,7 +7,7 @@ Edit this page as you see fit, preferably using [Markdown](https://help.github.c
 
 ## installing Manifest V2
 ### original version 3.3.0.0
-An archive of the original extension page can still be seen at [https://www.crx4chrome.com/extensions/nekcpognkifhchlmgddjajmaiplidfhn/ Crx4Chrome.com](https://www.crx4chrome.com/extensions/nekcpognkifhchlmgddjajmaiplidfhn/)
+An archive of the original extension page can still be seen at [Crx4Chrome.com](https://www.crx4chrome.com/extensions/nekcpognkifhchlmgddjajmaiplidfhn/)
 and the crx extension file can be downloaded from there.
 However, neither Chrome nor Edge permit installing of the crx file even in developer mode and after you click through the warnings.
 ### interim modified code
