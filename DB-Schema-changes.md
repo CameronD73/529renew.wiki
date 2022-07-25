@@ -56,3 +56,5 @@ select ID1, a.name, ID2, b.name, *
 		join idalias as a on s.id1_1 = a.id_1 and s.id1_2 = a.id_2
 		join idalias as b on s.id2_1 = b.id_1 and s.id2_2 = b.id_2 ;
 ```
+
+After replacing the split integers with separate index as described here, the DB size for my small sample dropped from 2.4MB to 1.5MB.
