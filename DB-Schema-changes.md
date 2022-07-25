@@ -104,3 +104,35 @@ These values do not really belong in this table due to their ambiguity, they cou
 * retained and ignored,
 * deleted, or
 * a new table would be needed to actually store these values unambiguously, and would use less space in the db.
+
+## convert old format
+This should only be needed for testing. Import should be via the csv file.
+Add to the `idalias` table:
+``` SQL
+	"ID"	INTEGER UNIQUE,
+	"IDtext"	TEXT UNIQUE,
+	PRIMARY KEY("ID")
+```
+and add to the ibdsegs table:
+``` SQL
+	"ID1"	INTEGER,
+	"ID2"	INTEGER
+```
+To populate the alias table
+``` SQL
+update idalias set ID = _rowid_;
+update idalias set IDtext = printf("%08.8x%08.8x", id_1, id_2);
+```
+And the segment table is a bit trickier,  as an update cannot be done on a join...
+``` SQL
+update ibdsegs set ID1 =( select  ID from   idalias where ibdsegs.id1_1 = idalias.id_1 and ibdsegs.id1_2 = idalias.id_2 );  
+update ibdsegs set ID2 =( select  ID from   idalias where ibdsegs.id2_1 = idalias.id_1 and ibdsegs.id2_2 = idalias.id_2 );  
+```
+
+Use the following join to check the results...
+``` SQL
+select ID1, a.name, ID2, b.name, *
+	from ibdsegs as s
+		join idalias as a on s.id1_1 = a.id_1 and s.id1_2 = a.id_2
+		join idalias as b on s.id2_1 = b.id_1 and s.id2_2 = b.id_2 ;
+```
