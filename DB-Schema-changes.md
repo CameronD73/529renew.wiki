@@ -58,3 +58,4 @@ select ID1, a.name, ID2, b.name, *
 ```
 
 After replacing the split integers with separate index as described here, the DB size for my small sample dropped from 2.4MB to 1.5MB.
+Then removing all the mainly unused columns (company, phase[12], relationship[12] and comment) made almost no difference (~50kB)
