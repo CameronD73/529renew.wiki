@@ -48,6 +48,12 @@ And the segment table is a bit trickier,  as an update cannot be done on a join.
 update ibdsegs set ID1 =( select  ID from   idalias where ibdsegs.id1_1 = idalias.id_1 and ibdsegs.id1_2 = idalias.id_2 );  
 update ibdsegs set ID2 =( select  ID from   idalias where ibdsegs.id2_1 = idalias.id_1 and ibdsegs.id2_2 = idalias.id_2 );  
 ```
+and the next getcha is that, for efficiency of code, the IDs are always stored highest value first.
+The process of assigning a separate ID breaks this, so we need to swap...
+
+```SQL
+update ibdsegs set (ID1, ID2) = (ID2, ID1) where ID1 < ID2;
+```
 
 Use the following join to check the results...
 ``` SQL
