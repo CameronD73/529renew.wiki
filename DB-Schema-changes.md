@@ -11,7 +11,7 @@ This is a 64-bit unsigned integer represented in URLs as 16 hex digits, which ra
 * the code relies on the pair of UIDs in the segment table being in order - higher value first.  This seems to be purely for lookup efficiency, as the actual values appear to be arbitrary.  Mixing signed and unsigned integers will probably be ok in this exact context, but is looking for trouble.
 * the consequence of this numerical mess is that the original coder chose to split the ID into two 32-bit numbers. Hence _id_1_ and _id_2_ are the high and low order parts of the UID.
 
-Table schems are described on [a separate page](https://github.com/CameronD73/529renew/wiki/Manifest-V2-Schema)
+Table schema are described on [a separate page](https://github.com/CameronD73/529renew/wiki/Manifest-V2-Schema)
 
 # proposed new schema 
 We should take this opportunity to modify the database where improvements can be made and reduncancies removed.
@@ -48,7 +48,7 @@ And the segment table is a bit trickier,  as an update cannot be done on a join.
 update ibdsegs set ID1 =( select  ID from   idalias where ibdsegs.id1_1 = idalias.id_1 and ibdsegs.id1_2 = idalias.id_2 );  
 update ibdsegs set ID2 =( select  ID from   idalias where ibdsegs.id2_1 = idalias.id_1 and ibdsegs.id2_2 = idalias.id_2 );  
 ```
-and the next getcha is that, for efficiency of code, the IDs are always stored highest value first.
+and the next gotcha is that, for efficiency of code, the IDs are always stored highest value first.
 The process of assigning a separate ID breaks this, so we need to swap...
 
 ```SQL
