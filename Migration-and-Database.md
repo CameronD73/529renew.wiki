@@ -43,3 +43,26 @@ The officially supported storage API, [indexedDB](https://developer.mozilla.org/
 * it also has the same transient life issue if the worker script was the data assess portal: needing to repoen the connection for every transaction
 * because indexedDB offers no SQL it would be a bit of a nightmare recoding for the display routines, but should be OK if we restricted the new code to just providing CSV output files.
 * there are 3rd party SQL API layers ([jsStore](https://jsstore.net/) in conjunction with [sqlWeb](https://github.com/ujjwalguptaofficial/sqlweb) ) that can work with indexedDB, but it is nothing like a plug-in replacement for the current webSQL and looks like a major rewrite would be needed.
+
+# DB operation efficiency
+The process of importing the old data csv file is exceptionally slow, so I did a few experiments.
+1. Processed the csv to awk to generate an sql script matching the plan for the javascript,
+2. then run it through the sqlite3 program
+3. edit to change journalling, etc.
+4. the db is zeroed and vacuumed at the start of each run.
+
+The default mode is journal_mode=delete, synchronous=full. The default for the webkit implementation is commit after every transaction, basically autocommit.
+
+My test export file (from 529 and you, V3.3.0), is 7,929 lines (segments) - no chromosome 100 data. This is from 1,461 individuals.
+
+The DB build is two phases:
+1.  entry of the id alias table, simple insert;
+2.  Inserting the segment , for which every insert contains two subqueries on the idalias table
+
+The following "table" lists
+* _default settings_ :  : 
+* _transaction in large blocks_ :  ~1s : 1s
+* _memory jnl_ :  37s : 255s : 1MB/s : 1.6MB/s : 
+* _WAL jnl_ :  s : s
+* _blocks_ :  s : s
+* _blocks_ :  s : s
