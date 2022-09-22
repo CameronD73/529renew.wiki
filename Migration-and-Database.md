@@ -45,4 +45,4 @@ The officially supported storage API, [indexedDB](https://developer.mozilla.org/
 * there are 3rd party SQL API layers ([jsStore](https://jsstore.net/) in conjunction with [sqlWeb](https://github.com/ujjwalguptaofficial/sqlweb) ) that can work with indexedDB, but it is nothing like a plug-in replacement for the current webSQL and looks like a major rewrite would be needed.
 
 # DB operation efficiency
-See the [[DB-Operation-Timing]DB Operation Timing] page
+See the [page on testing timing of DB Operations](DB-Operation-Timing)
