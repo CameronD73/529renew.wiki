@@ -1,0 +1,45 @@
+The process of importing the old data csv file is exceptionally slow, so I did a few experiments.
+# Processed the csv to awk to generate an sql script matching the plan for the javascript,
+# then run it through the sqlite3 program
+# edit to change journalling, etc.
+# the db is zeroed and vacuumed at the start of each run.
+
+The default mode is journal_mode=delete, synchronous=full. The default for the webkit implementation is commit after every transaction, basically autocommit.
+
+My test export file (from 529 and you, V3.3.0), is 7,929 lines (segments) - no chromosome 100 data. This is from 1,461 individuals.
+
+The DB build is two phases:
+#entry of the id alias table, simple insert;
+#Inserting the segment , for which every insert contains two subqueries on the idalias table
+{| class="wikitable" style="text-align:center"
+|+ DB import timings
+! commit mode !! Journal mode !! synchronous !! phase 1 time<br/> seconds!! phase 1 time<br/> seconds 
+!phase 1 IO rate<br/> MB/second !! phase 2 IO rate<br/> MB/second !! IO queue load
+|-
+! default !! DELETE (dflt)!! full (dflt)
+| 110 || 750
+| 1.3 || 1.4
+| 87%
+|-
+!  large blocks !! WAL !! full
+| <1 || 1 ||  too small || too small
+|  too small
+|-
+!  large blocks !! DELETE !! full
+| <1 || 1 || too small || too small
+| too small
+|-
+!  default !! MEMORY !! full
+| 30|| 260 || 1.0 || 1.6
+| 83%
+|-
+!  default !! WAL !! full
+| 32|| 190 || 1.2 || 2.0
+| 80%
+|-
+!  default !! WAL !! OFF
+| 2|| 21 || 1.0 || 1.6
+| 83%
+|-
+|}
+
