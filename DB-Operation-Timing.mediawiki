@@ -44,5 +44,9 @@ The DB build is two phases:
 | 2|| 21 || 1.0 || 1.6
 | 83%
 |-
+!  default !! PERSIST !! full
+| 140|| 810 || 1.0 || 1.2
+| 85%
+|-
 |}
 
