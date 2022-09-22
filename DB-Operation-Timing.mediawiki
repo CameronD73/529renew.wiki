@@ -9,11 +9,14 @@ The default mode is journal_mode=delete, synchronous=full. The default for the w
 My test export file (from 529 and you, V3.3.0), is 7,929 lines (segments) - no chromosome 100 data. This is from 1,461 individuals.
 
 The DB build is two phases:
-#entry of the id alias table, simple insert;
-#Inserting the segment , for which every insert contains two subqueries on the idalias table
+#entry of the `idalias` table, simple insert;
+#Inserting the segment , for which every insert contains two subqueries on the `idalias` table
+# IO stats are very approximate, approaching being I/O bound on hard drive (non-RAID partition)
+# the final DB is 1.4MB
+
 {| class="wikitable" style="text-align:center"
-|+ DB import timings
-! commit mode !! Journal mode !! synchronous !! phase 1 time<br/> seconds!! phase 1 time<br/> seconds 
+|+ DB import timings to HDD
+! commit mode !! Journal mode !! synchronous !! phase 1 time<br/> seconds!! phase 2 time<br/> seconds 
 !phase 1 IO rate<br/> MB/second !! phase 2 IO rate<br/> MB/second !! IO queue load
 |-
 ! default !! DELETE (dflt)!! full (dflt)
