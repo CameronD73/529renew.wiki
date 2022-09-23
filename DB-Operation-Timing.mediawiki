@@ -116,8 +116,8 @@ As a "minimal" test, I removed the 4th to 6th indices.
 |-
 
 Conclusion: the extra indices make a small difference, but at the cost of substantially larger files.
-There is a much bigger difference is between first and second pass, presumably due to caching, so reduced size might be more significant if files get much bigger.
+There is a much bigger difference in every case between first and second pass, presumably due to file caching the second time around, so reduced size might be more significant if files get much bigger. (I doubt that will ever eventuate under current conditions)
 
 The use of the text ID is faster than the old split integer versions (presumably due to the extra comparisons required).
 
-The use of text id is no different from using single intermediate integer key, so the size advantage is not enough to justify the added complexity.
+The use of text ID is no different from using single intermediate integer key, so the size advantage is not enough to justify the added complexity.
