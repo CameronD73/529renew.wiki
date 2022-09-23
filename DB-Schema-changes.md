@@ -15,8 +15,16 @@ Table schema are described on [a separate page](https://github.com/CameronD73/52
 
 # proposed new schema 
 We should take this opportunity to modify the database where improvements can be made and reduncancies removed.
-## Issues
+## Main Keys
 * Code could be much simplified if the UID is stored simply as a text string and a separate primary key created for the idalias table (aliased to ROWID).  This can then be used as the single integer key for each tester 1 and 2 in the segment table.
+* Alternatively, the UID text string itself could be used as the ID. This consumes a bit more than double the space of 64-bit integers.
+
+After looking at how this would be coded, it looks like using the first option will
+1. make the DB more fragile (e.g. any _replace_ operation assigns a new ID if it is autoincrement.)
+1. makes the coding more complex, either within the JS code or in the queries.
+I think any disadvantagea in the lookup speed or db size are outweighed by the simpler code in the string options.
+
+## Other Issues
 * is `company_id` any use?
 * `build` number - build 37 has been the only one used for a long time - we leave in the field in case they ever decide to update to the last decade's standard reference genome, but I would propose removing any build-36 support and not reimporting those segments.
 ### Phase, Relationship and Comments (Ancestors)
