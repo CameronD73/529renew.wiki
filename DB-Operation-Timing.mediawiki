@@ -1,3 +1,4 @@
+== Journalling and Synch options==
 The process of importing the old data csv file is exceptionally slow, so I did a few experiments.
 # Processed the csv to awk to generate an sql script matching the plan for the javascript,
 # then run it through the sqlite3 program
@@ -76,3 +77,47 @@ The DB build is two phases:
 | 0% || <11
 |}
 
+== Index selection ==
+I doubt the various compound indexes make enough difference to warrant inclusion.
+This compares results in size and timing using the same dataset in various schema.
+
+Indices on idbsegs originally were:
+* id1 (compound in id1_1 and id1_2 as the two halves of big integer)
+* id2
+* chromosome
+* chromosome, id1
+* chromosome, id2
+* id1, id2
+* unique on id1, id2, chromosome, start, end, build  - this is probably just to create uniqueness constraint
+
+As a "minimal" test, I removed the 4th to 6th indices.
+
+{| class="wikitable" style="text-align:center"
+|+ DB import timings and sizes (on HDD)
+! Schema !! indices !! DB size<br/>MBytes !! Big Join time<br/>millisec (min/max)
+|-
+! V2 
+| all || 3.22 || 11/ 47
+|-
+! V2 
+| min || 2.25 || 13/42
+|-
+! V3 int key
+| all || 1.31 || 9/38
+|-
+! V3 int key
+| min  || 1.02 || 11/40
+|-
+! V3 textkey
+| all || 2.42 || 8/35
+|-
+! V3 textkey
+| min  || 1.68 || 10/41
+|-
+
+Conclusion: the extra indices make a small difference, but at the cost of substantially larger files.
+There is a much bigger difference is between first and second pass, presumably due to caching, so reduced size might be more significant if files get much bigger.
+
+The use of the text ID is faster than the old split integer versions (presumably due to the extra comparisons required).
+
+The use of text id is no different from using single intermediate integer key, so the size advantage is not enough to justify the added complexity.
