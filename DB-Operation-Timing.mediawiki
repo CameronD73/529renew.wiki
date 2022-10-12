@@ -1,5 +1,6 @@
 == Journalling and Synch options==
-''Unfortunately, having done all this, I later discover that all PRAGMA statements are blocked in the API, so we are stuck with the slowest process. The only ways seem to be set WAL mode independently, or to bundle multiple statements in a transaction, but in most/all cases that is not worth the effort.''
+''Unfortunately, having done all this, I later discover that all PRAGMA statements are blocked in the API, so we are stuck with the slowest process. I initially thought that I could set WAL mode independently, but the words-fail-me have decided that they will refuse to open a db in WAL mode.''
+''I could try to bundle multiple statements in a transaction, but in most/all cases that is not worth the effort.''
 
 The process of importing the old data csv file is exceptionally slow, so I did a few experiments.
 # Processed the csv to awk to generate an sql script matching the plan for the javascript,
