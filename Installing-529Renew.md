@@ -41,6 +41,7 @@ It will also reduce the chance of any conflicts between this installation of the
 * 529renew has a somewhat different database format from that of 529 and You. This is detailed elsewhere in this wiki - most data is the same but it means you cannot simply copy over the old database file.
 * This means you need to reimport your data to easily populate the database with all the matches you carefully obtained with 529 and You.
 * The file that you need to import is the CSV file that you previously exported for GDAT from _529 and You_.
+* before you import, you should  consider the rounding parameters - the cM rounding parameter will be used when importing data.  The base-pair address rounding is not used on import.
 * Click on the "Import CSV" button and select the required CSV file.  Then wait.  This is a ridiculously slow process. If you have a large file and would like progress reports then you can open the debug window using either _F12_ or _ctrl-Shift-I_ (at least under ms-Windows) and select the  _console_ tab.
 * message box eventually says "CSV parsing complete" and you can click OK to continue.
 * you can safely reload the file or load other versions and new entries will be updated. It will ignore matching segments already loaded (which makes it much faster reloading duplicated data), so it would be perhaps safer to load newer files first.
