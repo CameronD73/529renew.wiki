@@ -1,4 +1,4 @@
-# Differences between 529renew and 529 and you
+# Differences between 529renew and 529andYou
 While the broad outline has remained the same, and 529renew is based on the original source code, there have been many small changes that affect the user and so you should be aware of.
 Reasons for many of them have been detailed elsewhere in the wiki.
 * The actions of modifier keys (shift, alt) on button operations have generally changed, usually to better suit the requirements for  [GDAT](https://sites.google.com/view/genealogical-dna-analysis-tool).
