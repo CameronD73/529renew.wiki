@@ -10,9 +10,21 @@ Reasons for many of them have been detailed elsewhere in the wiki.
 * user preferences are retained
 
 # Preferences
-* _Rounding cM values_: 
-* _Rounding Base-pair Address values_: 
-* _delay_: 
-* _Overlap_:
+* _Rounding cM values_: centiMorgan values are reported to a huge number of decimal places. Anything beyond about 1 decimal place is basically meaningless, so 529renew defaults to 2 decimal places.
+* _Rounding Base-pair Address values_: the old code rounded every base-pair address (start or end) to the nearest million. This apparently matched old output from 23andMe, but current web pages report address in full.  Since this points to which SNP was the last matched, it might be useful and is also the way (all?) other sources report matching segments. So the code defaults to no rounding. The only drawback to this is potential duplication of segments.  This option might be removed completely at some point, particularly if we can devise a way to avoid the duplication problem.
+* _delay_: about a year ago, 23andMe implemented a policy of testing the rate of web requests, and, rather than just rate-limiting the replies, enforced a loss of authentication requiring detailed Captcha-based logins that require detailed knowledge of USA-centric infrastructure and what fraction of a pedestrian crossing is required to be classed as "in the picture". (The robots probably do better than me). Cloudfare's suggested extension to store tokens works for some people but is a complete failure for me.  The _delay_ setting imposes a delay of this number of seconds between each request. Fractional seconds are permitted, down to millisecond resolution, but the initial quick-and-dirty setup only permits a few discrete values.
+* _Overlap_: Current code considers all segments that match on a single SNP as "overlapping".  This option will operate similar to GDAT's "minimum segment overlap" setting. It may not ever get written, because it only affects the view within the browser.
 
 # Buttons
+## on the other matches profile page
+* The _triangulate into ..._ button operates the same way
+* The _Open 529renew_ button behaves similarly, but does not always open a new tab - if one is already open then it will simply adjust the existing results tab to select that person (but not refresh any displayed results)
+## On the results tab
+Click modifier keys can be combined to achieve both additional effects.
+Allow the mouse to sit over the button to read the tips.
+* _Create Match Table_: shift-click to colour-code buttons (same); Alt-click (new) - show only matches since last CSV export (all people, all chromosomes)
+* _Download CSV Update_: different - all options include the unique ID (required shift-click previously); unmodified will export only new segment matches (should make import faster); shift-click  force export of full dataset; Alt-click - include pseudo-matches (chromosome 100)
+* _Download GEXF_: no optional modifiers; unchanged
+* _Download SVG_:  no optional modifiers; unchanged
+* _Import CSV_:   no optional modifiers; unchanged
+* _Delete all 529 data_:  no optional modifiers; unchanged
