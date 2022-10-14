@@ -1,5 +1,47 @@
+# Installation
 There are two methods:
 ## via Chrome Store
 As I write this, the extension has not been accepted for the Chrome Store and review will take some weeks.
 ## In Developer Mode
 This is the only way it can be done at the moment.
+
+These notes were developed under Windows-10. I don't know about MacOS.
+I refer to Chrome, but Edge should work in a similar way.
+### Extension ID values
+Every Chrome extension has a _unique_ identification label, consisting of perhaps 32 lower case letters.
+This is different between 529 and You, the test versions, and the new one. They will not interfere with each other - they cannot, by design.
+However you are likely to get very confused having them both installed in the same Chrome profile at the same time.
+
+Every time you install a developer copy from a different folder you will get a different ID and they will look to teh system like a different extension.  If you unzip new versions into the same folder then Chrome will automatically update when it restarts.
+
+### create a new browser profile
+This is _highly recommended_ - it will isolate the extension completely from all other extensions and your personal data in your normal profile.
+It will also reduce the chance of any conflicts between this installation of the code, a new Chrome store installation or the original 529andYou code.
+* click on your profile icon in Chrome and _add profile_
+* avoid any steps of creating new accounts (Google or Microsoft)
+* choose a colour scheme to make it clear it is not your normal profile.
+* You should rename the profile to something useful, like "529interim", Click on profile icon to customize profile, then in Chrome use the pencil icon to "customize profile"; in Edge  ->"manage profile settings" then the 3 dots near "sign in.." to edit settings
+
+### install extension
+* Find the latest beta package at https://github.com/CameronD73/529renew, named something like 529renew-v0.1.8-beta.zip. Note the confusing version numbers - V2 or V3 refers to the version of the _manifest.json_ file that defines each Chrome  extension. The version of the extension code itself is different.
+* unzip the contents of this extension file into a folder of its own - there are no subfolders
+* go to settings-> extensions in your browser.  The fastest way is to just type `chrome://extensions/`  `edge://extensions/` into the address bar.
+* enable "developer mode"
+* find the "load unpacked" button
+* locate the folder you have just unpacked and select it.
+* you should see the alert popup saying it has created a new 529 database.
+* the extension info will report "errors" - clicking on "Errors" should tell you only that manifest V2 is deprecated. Feel free to clear or ignore  that error.
+* __Note__: the info box for the extension will show a random string of letters as the extension's ID. Take a note of this, as it is the extension ID mentioned earlier. It might be useful later as the folder name for the database.
+
+# Startup
+* Irrespective of which installation process you follow, the first time you install the extension it will open a new tab labelled "_529 Database Actions_" to create a blank database. It will pop up a message box telling you so, and you will need to click "OK" to continue.
+* The next thing you should do is import your previous database contents from 529 and You.
+
+# Database Import
+* 529renew has a somewhat different database format from that of 529 and You. This is detailed elsewhere in this wiki - most data is the same but it means you cannot simply copy over the old database file.
+* This means you need to reimport your data to easily populate the database with all the matches you carefully obtained with 529 and You.
+* The file that you need to import is the CSV file that you previously exported for GDAT from _529 and You_.
+* Click on the "Import CSV" button and select the required CSV file.  Then wait.  This is a ridiculously slow process. If you have a large file and would like progress reports then you can open the debug window using either _F12_ or _ctrl-Shift-I_ (at least under ms-Windows) and select the  _console_ tab.
+* message box eventually says "CSV parsing complete" and you can click OK to continue.
+* you can safely reload the file or load other versions and new entries will be updated. It will ignore matching segments already loaded (which makes it much faster reloading duplicated data), so it would be perhaps safer to load newer files first.
+* you should then be able to examine the _show matches of_ list to see testers who have been imported.
