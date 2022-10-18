@@ -1,7 +1,13 @@
 # Installation
 There are two methods:
 ## via Chrome Store
-As I write this, the extension has not been accepted for the Chrome Store and review will take some weeks.
+If you already have _529 and You_ installed then you should install into a new Chrome profile ([see section below](#create_a_new_browser_profile))
+* Go to the Chrome store and search for 529renew.
+* Install
+* it will warn about having the ability to modify wbe pages (this is to insert buttons and such like)
+* it also warns about having the ability to search your history (I have no idea where this comes from - we don't ask for it and as far as I know it doesn't do it)
+The extension ID is hgckkjajmcmbificinfabmaelboedjic.
+
 ## In Developer Mode
 This is the only way it can be done at the moment.
 
