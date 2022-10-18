@@ -8,6 +8,7 @@ If you already have _529 and You_ installed then you should install into a new C
 * it also warns about having the ability to search your history (I have no idea where this comes from - we don't ask for it and as far as I know it doesn't do it)
 The extension ID is hgckkjajmcmbificinfabmaelboedjic.
 
+Now proceed to the [instructions for startup below](#startup)
 ## In Developer Mode
 This is the only way it can be done at the moment.
 
