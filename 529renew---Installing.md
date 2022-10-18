@@ -1,7 +1,7 @@
 # Installation
 There are two methods:
 ## via Chrome Store
-If you already have _529 and You_ installed then you should install into a new Chrome profile ([see section below](#create_a_new_browser_profile))
+If you already have _529 and You_ installed then you should install into a new Chrome profile ([see section below](#create-a-new-browser-profile))
 * Go to the Chrome store and search for 529renew.
 * Install
 * it will warn about having the ability to modify wbe pages (this is to insert buttons and such like)
