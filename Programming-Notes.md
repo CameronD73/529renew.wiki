@@ -22,3 +22,24 @@ It starts in the content script _save_segments.js_ with a click on the _tr_el_ b
 ## queue processing
 1. _launch_next_IBD_query()_  gets the next entry off the queue and calls _run_query()_ with paired UIDs and names
 1. run_query sends message to extension, with request to "checkIfInDatabase" and ID info, plus "skipDBQuery" set to False.(why?) It inlcudes `mode:"checkIfInDatabase"` as well as `checkIfInDatabase:true`. Since both places that make this call use the constant true, it seems redundant - the latter is never checked- removed after V1.0.0
+1. calls _countMatchingSegments()_ with callbacks on success or failure back to inline functions.
+1. In all cases, the reply is eventually passed by message to the initial calling tab, with `mode:"returnNeedCompare` and `needToCompare:<an appropriate boolean value>`  The value of needToCompare determines if a request is made to the 23andMe servers - false implies we already have the information. 
+### countMatchingSegments(id1, id2, callbackIfQueryOK, callbackOnFailure)
+Gets the number of segments in the DB between the two specified testers and passes the result to  the callbackIfQueryOK function
+
+The callback function then evaluates the number of matches counted and if > 0 then sets needToCompare as false.  In all other cases, needToCompare will be set true.
+### response message with `mode: "returnNeedCompare"`
+Back in the content script (save_segments.js)...
+1. build URL request for segment match data
+1. wait the delay time
+1. send request, passing return to internal callback function makeSegmentSaver()
+1. parse segment data from response and send message `mode:"storeSegments"` to extension, together woth object with segment data.
+1. call _launch_next_IBD_query()_ 
+
+### StoreSegments
+1. The message listener in the extension sees the request with `mode:"storeSegments"
+1. calls _storesegments()_, which..
+1. adds the ID of the person, if new.
+1. adds the reported segment(s)
+
+
