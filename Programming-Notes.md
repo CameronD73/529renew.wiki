@@ -1,5 +1,5 @@
 # triangulation sequence
-The process is so convoluted that I have to make these notes to remind myself..
+The process is so convoluted, with switching between 23andMe and extension space, mesage passing, and callbacks across each space, that I have to make these notes to remind myself..
 Code refers to three people:
 1. Profile person (you or somebody's whose kit you manage)
 1. Match person - the DNA relative at the top of the page
