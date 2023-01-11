@@ -1,5 +1,6 @@
 # Installation
-There are two methods:
+There are two methods: the standazrd one is via the Chrome Store. The second (Developer Mode) is only for testing new code, or versions that do not exist in the Chrome store.
+
 ## via Chrome Store
 If you already have _529 and You_ installed then you should install into a new Chrome profile ([see section below](#create-a-new-browser-profile))
 * Go to the Chrome store and search for 529renew.
@@ -19,7 +20,7 @@ Every Chrome extension has a _unique_ identification label, consisting of perhap
 This is different between 529 and You, the test versions, and the new one. They will not interfere with each other - they cannot, by design.
 However you are likely to get very confused having them both installed in the same Chrome profile at the same time.
 
-Every time you install a developer copy from a different folder you will get a different ID and they will look to teh system like a different extension.  If you unzip new versions into the same folder then Chrome will automatically update when it restarts.
+Every time you install a developer copy from a different folder you will get a different ID and they will look to the system like a different extension.  If you unzip new versions into the same folder then Chrome will automatically update when it restarts.
 
 ### create a new browser profile
 This is _highly recommended_ - it will isolate the extension completely from all other extensions and your personal data in your normal profile.
@@ -41,7 +42,7 @@ It will also reduce the chance of any conflicts between this installation of the
 * __Note__: the info box for the extension will show a random string of letters as the extension's ID. Take a note of this, as it is the extension ID mentioned earlier. It might be useful later as the folder name for the database.
 
 # Startup
-* Irrespective of which installation process you follow, the first time you install the extension it will open a new tab labelled "_529 Database Actions_" to create a blank database. It will pop up a message box telling you so, and you will need to click "OK" to continue.
+* Irrespective of which installation process you follow, the first time you install the extension it will open a new tab labelled "_529Renew Results_" to create a blank database. It will pop up a message box telling you so, and you will need to click "OK" to continue.
 * The next thing you should do is import your previous database contents from 529 and You.
 
 # Database Import
