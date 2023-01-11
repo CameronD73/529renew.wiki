@@ -10,7 +10,7 @@ The extension ID is hgckkjajmcmbificinfabmaelboedjic.
 
 Now proceed to the [instructions for startup below](#startup)
 ## In Developer Mode
-This is the only way it can be done at the moment.
+This is the only way it can be done for versions not in the Chrome store.
 
 These notes were developed under Windows-10. I don't know about MacOS.
 I refer to Chrome, but Edge should work in a similar way.
