@@ -15,6 +15,10 @@ This is the only way it can be done for versions not in the Chrome store.
 
 These notes were developed under Windows-10. I don't know about MacOS.
 I refer to Chrome, but Edge should work in a similar way.
+
+To create an installation file from a cloned git repo, copy the Makefile in the utils directory to a spot 2 levels up. Then run `make zip` and it will create and populate a folder _529revew-V3_ as well as a zip file _529renew.zip_. You can install the extension directly from that folder, or use the zip file for installing on another computer.
+Do not install directly from the repo, because Chrome will grab any new files it sees in the install folder.
+
 ### Extension ID values
 Every Chrome extension has a _unique_ identification label, consisting of perhaps 32 lower case letters.
 This is different between 529 and You, the test versions, and the new one. They will not interfere with each other - they cannot, by design.
