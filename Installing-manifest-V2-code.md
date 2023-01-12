@@ -4,6 +4,12 @@ This is the only way I am aware of - installing an extension in developer mode. 
 
 Download the extension package [zip file  named 529renew-interim-V2.zip](https://github.com/CameronD73/529renew/blob/main/529renew-interim-V2.zip).
 
+## Getting Version 2 working copy
+The manifest version 2 code is a minimal change from the original 529andYou extension. It includes:
+* modifications to the original code that was released in the public domain.
+* a copy from 2013 of the 3rd party [FileSaver.js code](https://github.com/eligrey/FileSaver.js) under an MIT licence.
+* new image logos in png format, as the original logos were explicitly excluded from the public domain licence.
+
 ## modifications from original
 The code was unpacked from the 529andYou extension, version 3.3.0, and then modified somewhat.
 * The image/icon files did not have a licence permitting reuse, so I created another set, obviously different but not too dissimilar
