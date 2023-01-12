@@ -13,7 +13,7 @@ It starts in the content script _save_segments.js_ with a click on the _tr_el_ b
 1. sends message to extension to get delay (and potentially other) settings, value returns via
 1. value returns via message, which calls
 1. _process_qDelay_(), which then enters the main process of..
-1. _runComparison3()_  (I think there were two previous functions that worked on older page 23andMe formats).
+1. _runComparison()_  (formerly called RunComparison3() - I think there were two previous functions that worked on older page 23andMe formats).
 
 ## Main loop - runComparison()
 1. scans the current list of (up to 10) matching ICW relatives and prepares a queue of two-way chromosome browser comparisons to run: each record in the queue includes the two names and their UIDs. The comparison between profile  and match is included only once, and it adds one entry for profile to ICW relative and another for Match to ICW-relative. 
