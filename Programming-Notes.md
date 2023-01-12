@@ -1,3 +1,5 @@
+This all relates to 529renew, although some parts may have changed slightly since this page was written.
+
 # triangulation sequence
 The process is so convoluted, with switching between 23andMe and extension space, mesage passing, and callbacks across each space, that I have to make these notes to remind myself..
 Code refers to three people:
@@ -13,7 +15,7 @@ It starts in the content script _save_segments.js_ with a click on the _tr_el_ b
 1. _process_qDelay_(), which then enters the main process of..
 1. _runComparison3()_  (I think there were two previous functions that worked on older page 23andMe formats).
 
-## Main loop - runComparison3()
+## Main loop - runComparison()
 1. scans the current list of (up to 10) matching ICW relatives and prepares a queue of two-way chromosome browser comparisons to run: each record in the queue includes the two names and their UIDs. The comparison between profile  and match is included only once, and it adds one entry for profile to ICW relative and another for Match to ICW-relative. 
 1. The comparisons are run by default only for ICW with overlapping segments, but if shift was held down then all chromosome matches are compared and saved.
 1. ICW matches are always ignored if they are not revealing their DNA segments.
