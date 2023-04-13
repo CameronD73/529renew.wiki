@@ -1,3 +1,15 @@
+# Database locations (Windows, default profile):
+copy/paste the appropriate path into the address bar of windows file explorer
+* Chrome: _%LOCALAPPDATA%\Google\Chrome\User Data\default\databases_
+* MS Edge: _%LOCALAPPDATA%\Microsoft\Edge\User Data\default\databases_
+* Opera: _%LOCALAPPDATA%\Vivaldi\User Data\Default\databases_
+* Vivaldi: _%APPDATA%\Opera Software\Opera Stable\databases_
+
+There should be a folder named _chrome-extension_hgckkjajmcmbificinfabmaelboedjic_0_ which is where the actual database is stored, with a name like "1", or "2".
+
+If the data is attached to a different browser profile, then replace the folder "Default" with "Profile _nn_", except for Opera which does not seem to support multiple profiles.
+
+Much of the remaining  information (or updated versions of it) is now in the introductory README file.
 # Differences between 529renew and 529andYou
 While the broad outline has remained the same, and 529renew is based on the original source code, there have been many small changes that affect the user and so you should be aware of.
 Reasons for many of them have been detailed elsewhere in the wiki.
