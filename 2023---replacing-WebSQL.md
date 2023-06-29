@@ -1,0 +1,19 @@
+groan - [WebSQL is disappearing soon](https://developer.chrome.com/blog/deprecating-web-sql/)- scheduled for removal in Chrome V119 (early November 2023).
+
+## Options for replacement
+Google and others offers lots of less than optimim suggestions:
+* _indexedDB_ (no SQL)
+* _sql.js_ (in-memory operation only) - transient - have to explicitly convert to another format every time you want to save to permanent storage, so very liable to loss through crashing.
+* _absurd.js_ - using indexedDB as the permanent storage for sql.js. The name says it all.
+* _sqlite3-wasm_ : web Assembly version of sqlite3.  This seems the only viable possibility to retain full function. By default it is also transient, although [use with OPFS](https://developer.mozilla.org/en-US/docs/Web/API/File_System_Access_API#origin_private_file_system) can make it permanent.
+
+## Options for future direction
+
+* Full support for current features: _sqlite3-wasm_ seems to be the only viable option to retain full features
+* remove graphics and possibly gexf export - this would make _indexedDB_ viable.
+* give up.
+
+## Sqlite3-wasm
+* intro by Google on [sqlite-wasm + OPFS](https://developer.chrome.com/blog/sqlite-wasm-in-the-browser-backed-by-the-origin-private-file-system/)
+* There is a [Google blog on migration](https://developer.chrome.com/blog/from-web-sql-to-sqlite-wasm/]) but it is just about transferring your data rather than the code.
+* There is a lot of contradictory "advice" popping up 
