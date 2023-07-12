@@ -2,8 +2,8 @@
 copy/paste the appropriate path into the address bar of windows file explorer
 * Chrome: _%LOCALAPPDATA%\Google\Chrome\User Data\default\databases_
 * MS Edge: _%LOCALAPPDATA%\Microsoft\Edge\User Data\default\databases_
-* Opera: _%LOCALAPPDATA%\Vivaldi\User Data\Default\databases_
-* Vivaldi: _%APPDATA%\Opera Software\Opera Stable\databases_
+* Vivaldi: _%LOCALAPPDATA%\Vivaldi\User Data\Default\databases_
+* Opera: _%APPDATA%\Opera Software\Opera Stable\databases_
 
 There should be a folder named _chrome-extension_hgckkjajmcmbificinfabmaelboedjic_0_ which is where the actual database is stored, with a name like "1", or "2".
 
