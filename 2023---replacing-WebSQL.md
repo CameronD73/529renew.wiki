@@ -19,4 +19,13 @@ Google and others offers lots of less than optimim suggestions:
 * [Documentation by SQLite.org](https://sqlite.org/wasm/doc/trunk/index.md)
 * There is a lot of contradictory "advice" popping up, because the WASM concept seems to be focussed on code supplied by original web pages, rather than extensions.  For example, "wasm files must be loaded from a remote web server (that supports specific header options)", and "wasm files for an extension cannot be loaded from a remote server".
 * a Worker thread is required for OPFS  operation.
-* concurrent access is [regrded by sqlite as being somewhat flakey](https://sqlite.org/wasm/doc/trunk/persistence.md#opfs-locking).
+* concurrent access is [regarded by sqlite as being somewhat flakey](https://sqlite.org/wasm/doc/trunk/persistence.md#opfs-locking).
+##  Sqlite3-wasm in an Extension
+* Some [discussion here](https://groups.google.com/a/chromium.org/g/chromium-extensions/c/WsxV-5CqAko)
+* V3 manifest blocks loading remote code (WASM library)
+* you cannot create a worked from the content pages
+* you cannot load a Worker from the service worker (they are unrelated)
+* example Whosum extension code linked from above discussion loads Worker from extension page:popup.  Also uses local storage for intermediate buffering
+* Even a Chrome dev was suggesting (Feb 2023) using an offscreen document in the extension context, but was not sure if it would be viable. It then seems to have been permitted from V113.
+
+It looks like I'll try sticking with the kludgy "results tab" for the moment.
