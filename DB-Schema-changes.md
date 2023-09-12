@@ -1,5 +1,77 @@
 # Schema for Sqlite-WASM
 The change imposed by the demise of WebSQL requires substantial code change, so I might as well remove a few kludges and perhaps prepare for a few improvements.
+## proposed tables
+### profiles
+``` SQL
+    IDprofile   TEXT
+```
+Simply the UIDs of each kit managed under this account
+### idalias
+``` SQL
+    ID   TEXT primary key,          -- the tester's unique ID
+    name     TEXT,          -- the tester's name
+    "date"   TEXT,          -- the date they were added to the DB
+    hapMat   TEXT,          -- maternal haplogroup
+    hapPat   TEXT,          -- maternal haplogroup
+```
+
+### ibdpercent
+data for two people who share DNA
+``` SQL
+    ID1     TEXT  PK,       -- the unique ID of tester 1
+    ID2     TEXT  PK,       -- the unique ID of tester 2
+    ishidden  INTEGER,      -- 0 if segments are available, 1 if segment details are hidden
+    pctshared  REAL,        -- the percent shared dna
+    cM         REAL         -- the calculated or supplied centiMorgan value
+    nsegs      INTEGER      -- the number of shared segments
+    hasSegs    INTEGER      -- boolean - 1 if we have matching segment data
+    lastdate     TEXT       -- date of last update
+```
+
+### ibdsegs
+Data for one shared segment of DNA.
+``` SQL
+    ID1     TEXT  PK,       -- the unique ID of tester 1
+    ID2     TEXT  PK,       -- the unique ID of tester 2
+    chromosome INTEGER,     -- chromosome number, or 23 for X
+    start      INTEGER,     -- the MBase address of the start of the shared segment region
+    end        INTEGER,     -- the MBase address of the end of the shared segment region
+    cM         REAL         -- the calculated or supplied centiMorgan value
+    snps       INTEGER      -- the number of SNPs in this shared segment
+```
+
+
+### DNArelatives
+``` SQL
+    IDprofile    TEXT PK,       -- the ID of the profile person
+    IDtester     TEXT  PK,      -- the unique ID of the tester who shares DNA with the profile
+    datescanned  TEXT,          -- the date this pair was last scanned for relatives in common
+    comment      TEXT,          -- the comment field from the import
+    side         TEXT,          -- if maternal/paternal has been indicated.
+```
+### ICWsets
+``` SQL
+    IDprofile   TEXT,          -- the ID of the profile person
+    IDrelative  TEXT,          -- the ID of the first relative 
+    ID3         TEXT,          -- the ID of the 3rd tester
+    overlap     INTEGER        -- boolean indicating 3-way overlap
+```
+This table records all the 3-way ICW values reported by 23 and Me, and whether there is actually any overlapping match for all 3 testers.
+
+### ICWSegXref
+``` SQL
+    ICWset_row    INTEGER      -- a ROWID value in the ICWsets table
+    segment_row   INTEGER      -- a ROWID value in the ibdsegs table
+```
+This is a cross-reference table identifying all matching segment pairs in a 3-way ICW
+
+
+
+### settings
+A copy of the settings normally kept in local storage.
+
+### DBversion
+just a version number in case we ever need to modify the schema.
 
 # schema for 529 and You
 
