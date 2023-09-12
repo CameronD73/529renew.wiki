@@ -7,6 +7,7 @@ The change imposed by the demise of WebSQL requires substantial code change, so 
 ```
 Simply the UIDs of each kit managed under this account
 ### idalias
+Unique data for a single person who has done a DNA match with 23 and Me.
 ``` SQL
     ID   TEXT primary key,          -- the tester's unique ID
     name     TEXT,          -- the tester's name
@@ -15,8 +16,17 @@ Simply the UIDs of each kit managed under this account
     hapPat   TEXT,          -- maternal haplogroup
 ```
 
+### DNArelatives
+Information about a profile person and another tester.
+``` SQL
+    IDprofile    TEXT PK,       -- the ID of the profile person
+    IDtester     TEXT  PK,      -- the unique ID of the tester who shares DNA with the profile
+    datescanned  TEXT,          -- the date this pair was last scanned for relatives in common
+    comment      TEXT,          -- the comment field from the import
+    side         TEXT,          -- if maternal/paternal has been indicated.
+```
 ### ibdpercent
-data for two people who share DNA
+data for any two people who share DNA
 ``` SQL
     ID1     TEXT  PK,       -- the unique ID of tester 1
     ID2     TEXT  PK,       -- the unique ID of tester 2
@@ -41,14 +51,6 @@ Data for one shared segment of DNA.
 ```
 
 
-### DNArelatives
-``` SQL
-    IDprofile    TEXT PK,       -- the ID of the profile person
-    IDtester     TEXT  PK,      -- the unique ID of the tester who shares DNA with the profile
-    datescanned  TEXT,          -- the date this pair was last scanned for relatives in common
-    comment      TEXT,          -- the comment field from the import
-    side         TEXT,          -- if maternal/paternal has been indicated.
-```
 ### ICWsets
 ``` SQL
     IDprofile   TEXT,          -- the ID of the profile person
