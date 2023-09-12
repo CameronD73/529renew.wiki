@@ -1,5 +1,6 @@
 # Schema for Sqlite-WASM
-The change imposed by the demise of WebSQL requires substantial code change, so I might as well remove a few kludges and perhaps prepare for a few improvements
+The change imposed by the demise of WebSQL requires substantial code change, so I might as well remove a few kludges and perhaps prepare for a few improvements.
+
 # schema for 529 and You
 
 There are two main tables: the tester ID and the segment pairs.
