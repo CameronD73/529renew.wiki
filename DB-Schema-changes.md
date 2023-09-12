@@ -1,4 +1,6 @@
-# current schema
+# Schema for Sqlite-WASM
+The change imposed by the demise of WebSQL requires substantial code change, so I might as well remove a few kludges and perhaps prepare for a few improvements
+# schema for 529 and You
 
 There are two main tables: the tester ID and the segment pairs.
 
@@ -13,7 +15,7 @@ This is a 64-bit unsigned integer represented in URLs as 16 hex digits, which ra
 
 Table schema are described on [a separate page](https://github.com/CameronD73/529renew/wiki/Manifest-V2-Schema)
 
-# proposed new schema 
+# proposed schema - manifest V3, WebSQL
 We should take this opportunity to modify the database where improvements can be made and reduncancies removed.
 ## Main Keys
 * Code could be much simplified if the UID is stored simply as a text string and a separate primary key created for the idalias table (aliased to ROWID).  This can then be used as the single integer key for each tester 1 and 2 in the segment table.
