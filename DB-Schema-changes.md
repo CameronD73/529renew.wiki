@@ -67,8 +67,7 @@ There is no real distinction between id2 and id3, so they are inserted in alphab
     IDprofile   TEXT,          -- the ID of the profile person
     ID2         TEXT,          -- the ID of the first relative 
     ID3         TEXT,          -- the ID of the 3rd tester
-    overlap     INTEGER        -- boolean indicating 3-way overlap
-    chromosome  INTEGER        -- the chromosome on which the 3-way overlap (quasi-triangulation) occurs
+    chromosome  INTEGER        -- either NULL (we don't know), or 0 (there is no overlap found), or a chromosome on which the 3-way overlap (quasi-triangulation) occurs
     start       INTEGER,       -- the MBase address of the start of the mutual overlap region
     end         INTEGER        -- the MBase address of the end of the mutual overlap region
 ```
