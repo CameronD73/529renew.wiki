@@ -1,5 +1,11 @@
 # Schema for Sqlite-WASM
 The change imposed by the demise of WebSQL requires substantial code change, so I might as well remove a few kludges and perhaps prepare for a few improvements.
+
+Whether the added complexity makes up for the more efficient storage remains to be seen.  In particular, the "chromosome 100 and 200" special entries have been shifted to the DNAmatches table.
+
+A _Profile person_ refers to a DNA test kit that is managed under this account.
+The _DNArelative_ table contains data relating to a match between a profile person and one other.
+The _DNAmatch_ table contains match data between any two testers of interest, which may or may not include a profile person.
 ## proposed tables
 ### profiles
 ``` SQL
@@ -17,20 +23,22 @@ Unique data for a single person who has done a DNA match with 23 and Me.
 ```
 
 ### DNArelatives
-Information about a profile person and another tester.
+Information about a profile person and another tester. There is exactly one record for each pair of people.
+Comments entered on 23 and Me are specific to a relative in relation to a profile, so cannot be in idalias table.
 ``` SQL
     IDprofile    TEXT PK,       -- the ID of the profile person
-    IDtester     TEXT  PK,      -- the unique ID of the tester who shares DNA with the profile
+    IDrelative   TEXT  PK,      -- the unique ID of the tester who shares DNA with the profile
     datescanned  TEXT,          -- the date this pair was last scanned for relatives in common
     comment      TEXT,          -- the comment field from the import
     side         TEXT,          -- if maternal/paternal has been indicated.
 ```
-### ibdpercent
-data for any two people who share DNA
+### DNAmatches
+data for any two people who share DNA.
+There is usually  one record for each pair of people, but can be two if they switch between hiding and revealing their segments.
 ``` SQL
     ID1     TEXT  PK,       -- the unique ID of tester 1
     ID2     TEXT  PK,       -- the unique ID of tester 2
-    ishidden  INTEGER,      -- 0 if segments are available, 1 if segment details are hidden
+    ishidden  INTEGER PK,      -- 0 if segments are available, 1 if segment details are hidden
     pctshared  REAL,        -- the percent shared dna
     cM         REAL         -- the calculated or supplied centiMorgan value
     nsegs      INTEGER      -- the number of shared segments
@@ -39,7 +47,8 @@ data for any two people who share DNA
 ```
 
 ### ibdsegs
-Data for one shared segment of DNA.
+Data for one shared segment of DNA between two testers.
+There is one record for each segment
 ``` SQL
     ID1     TEXT  PK,       -- the unique ID of tester 1
     ID2     TEXT  PK,       -- the unique ID of tester 2
@@ -52,13 +61,19 @@ Data for one shared segment of DNA.
 
 
 ### ICWsets
+A set of 3-way in-common matches. there will be a single record.
+There is no real distinction between id2 and id3, so they are inserted in alphabetical order to make later search easier.
 ``` SQL
     IDprofile   TEXT,          -- the ID of the profile person
-    IDrelative  TEXT,          -- the ID of the first relative 
+    ID2         TEXT,          -- the ID of the first relative 
     ID3         TEXT,          -- the ID of the 3rd tester
     overlap     INTEGER        -- boolean indicating 3-way overlap
+    chromosome  INTEGER        -- the chromosome on which the 3-way overlap (quasi-triangulation) occurs
+    start       INTEGER,       -- the MBase address of the start of the mutual overlap region
+    end         INTEGER        -- the MBase address of the end of the mutual overlap region
 ```
 This table records all the 3-way ICW values reported by 23 and Me, and whether there is actually any overlapping match for all 3 testers.
+We have to allow for the possibility of multiple records for one set of 3 people, especially when two may be closely related.
 
 ### ICWSegXref
 ``` SQL
