@@ -23,7 +23,7 @@ Google and others offers lots of less than optimim suggestions:
 ##  Sqlite3-wasm in an Extension
 * Some [discussion here](https://groups.google.com/a/chromium.org/g/chromium-extensions/c/WsxV-5CqAko)
 * V3 manifest blocks loading remote code (WASM library)
-* you cannot create a worked from the content pages
+* you cannot create a worker from the content pages, only oner of the extension's pages
 * you cannot load a Worker from the service worker (they are unrelated)
 * example Whosum extension code linked from above discussion loads Worker from extension page:popup.  Also uses local storage for intermediate buffering
 * Even a Chrome dev was suggesting (Feb 2023) using an offscreen document in the extension context, but was not sure if it would be viable. It then seems to have been permitted from V113.
