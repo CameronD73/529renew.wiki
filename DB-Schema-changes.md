@@ -48,7 +48,10 @@ There is usually  one record for each pair of people, but can be two if they swi
 
 ### ibdsegs
 Data for one shared segment of DNA between two testers.
-There is one record for each segment
+There is one record for each segment.
+
+ID1 and ID2 are in alphabetical order to make later search easier.
+
 ``` SQL
     ID1     TEXT  PK,       -- the unique ID of tester 1
     ID2     TEXT  PK,       -- the unique ID of tester 2
