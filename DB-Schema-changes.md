@@ -13,7 +13,7 @@ The _DNAmatch_ table contains match data between any two testers of interest, wh
 ```
 Simply the UIDs of each kit managed under this account
 ### idalias
-Unique data for a single person who has done a DNA match with 23 and Me.
+Unique data for a single person who has done a DNA test with 23 and Me.
 ``` SQL
     ID   TEXT primary key,          -- the tester's unique ID
     name     TEXT,          -- the tester's name
@@ -23,8 +23,8 @@ Unique data for a single person who has done a DNA match with 23 and Me.
 ```
 
 ### DNArelatives
-Information about a profile person and another tester. There is exactly one record for each pair of people.
-Comments entered on 23 and Me are specific to a relative in relation to a profile, so cannot be in idalias table.
+Information about relationship between a profile person and another tester (everybody who has a line on 23andMe's "DNA Relatives" page. There is exactly one record for each such pair of people.
+Comments entered on 23 and Me are specific to a relative _in relation to a profile_, so cannot be in idalias table.
 ``` SQL
     IDprofile    TEXT PK,       -- the ID of the profile person
     IDrelative   TEXT  PK,      -- the unique ID of the tester who shares DNA with the profile
@@ -63,6 +63,8 @@ There is one record for each segment
 ### ICWsets
 A set of 3-way in-common matches. there will be a single record.
 There is no real distinction between id2 and id3, so they are inserted in alphabetical order to make later search easier.
+
+_**to be decided**_: how to handle if more than one is a profile person.
 ``` SQL
     IDprofile   TEXT,          -- the ID of the profile person
     ID2         TEXT,          -- the ID of the first relative 
