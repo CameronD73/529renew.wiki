@@ -29,3 +29,7 @@ Google and others offers lots of less than optimim suggestions:
 * Even a Chrome dev was suggesting (Feb 2023) using an offscreen document in the extension context, but was not sure if it would be viable. It then seems to have been permitted from V113.
 
 It looks like I'll try sticking with the kludgy "results tab" for the moment.
+### Apparent Bugs encountered
+The following problems arose while trying to implement the sqlite-Wasm code.
+* The _saveSql_ option to DB.exec() seems to always return the original string, and never with the bound parameters - a bit pointless for debugging.
+* the OPFS _read()_ method under Chrome refuses to accept an ArrayBuffer type - must be a DataView, despite spec saying ArrayBuffer is suitable.
