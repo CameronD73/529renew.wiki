@@ -42,7 +42,7 @@ There is usually  one record for each pair of people, but can be two if they swi
     pctshared  REAL,        -- the percent shared dna
     cM         REAL         -- the calculated or supplied centiMorgan value
     nsegs      INTEGER      -- the number of shared segments
-    hasSegs    INTEGER      -- boolean - 1 if we have matching segment data
+    hasSegs    INTEGER      -- boolean - 1 if we have stored matching segment data
     lastdate     TEXT       -- date of last update
 ```
 
