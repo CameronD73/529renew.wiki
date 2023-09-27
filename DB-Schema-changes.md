@@ -15,7 +15,7 @@ Simply the UIDs of each kit managed under this account
 ### idalias
 Unique data for a single person who has done a DNA test with 23 and Me.
 ``` SQL
-    ID   TEXT primary key,          -- the tester's unique ID
+    IDText   TEXT primary key,          -- the tester's unique ID
     name     TEXT,          -- the tester's name
     "date"   TEXT,          -- the date they were added to the DB
     hapMat   TEXT,          -- maternal haplogroup
