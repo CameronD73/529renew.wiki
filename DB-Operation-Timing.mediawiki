@@ -1,4 +1,31 @@
-== Journalling and Synch options==
+== Timing with Wasm ==
+Start timing the import of a 529 export, 2581 rows into IDalias.
+
+Default commit is autocommit after each row. 
+
+{| class="wikitable" style="text-align:center"
+|+ DB import timings to OPFS (windows 10 x64)
+! commit mode !! Journal mode !! synchronous !! phase 1 time<br/> seconds!! phase 2 time<br/>seconds  !! IO vol <br/>MBytes
+|-
+! default !! DELETE (dflt)!! full (dflt)
+| 123 || gave up after ages. || 1200
+|-
+!  default !! PERSIST !! full
+| || ||
+|-
+!  large blocks !! WAL !! full
+| not supported || ||
+|-
+!  large blocks !! DELETE !! full
+| <1 || 1 || too small || too small
+| too small|| 1.5?
+|-
+!  default !! MEMORY !! full
+| 30|| 260 || 1.0 
+|-
+|}
+
+== Journalling and Synch options - sqlite3 executable ==
 ''Unfortunately, having done all this, I later discover that all PRAGMA statements are blocked in the API, so we are stuck with the slowest process. I initially thought that I could set WAL mode independently, but the words-fail-me have decided that they will refuse to open a db in WAL mode.''
 ''I could try to bundle multiple statements in a transaction, but in most/all cases that is not worth the effort.''
 
