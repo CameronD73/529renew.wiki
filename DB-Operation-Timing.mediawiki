@@ -10,21 +10,21 @@ Default commit is autocommit after each row (no explicit transactions)
 |+ DB import timings to OPFS (windows 10 x64) idalias (450kB)
 ! commit mode !! Journal mode !! synch:EXTRA !!  synch:FULL !!  synch:NORMAL !!  synch:OFF 
 |-
-! default !! DELETE (dflt) ||  || 123 ||  || 1
+! default !! DELETE (dflt) || 1 || 123 || 1  || 1
 |-
 !  default !! PERSIST || ||  ||  || 1
 |-
-!  default !! TRUNCATE  || ||  ||  || 1
+!  default !! TRUNCATE  || 1 || 1 || 1 || 1
 |-
-!  default !! MEMORY  || ||  ||  || 1
+!  default !! MEMORY   || 1 || 1 || 1 || 1
 |-
-! 1 x 1 !! DELETE (dflt) ||  || 123 ||  || 1
+! 1 x 1 !! DELETE (dflt) || 1 || 1 || 1 || 1
 |-
-!  1 x 1!! PERSIST || ||  ||  || 1
+!  1 x 1!! PERSIST || 1 || 1 || 1 || 1
 |-
-!  1 x 1!! TRUNCATE  || ||  ||  || 1
+!  1 x 1!! TRUNCATE  || 1 || 1 || 1 || 1
 |-
-!  1 x 1!! MEMORY  || ||  ||  || 1
+!  1 x 1!! MEMORY   || 1 || 1 || 1 || 1
 |-
 |-
 |}
