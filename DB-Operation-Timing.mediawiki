@@ -2,21 +2,30 @@
 Start timing the import of a 529 export, 2581 rows into IDalias.
 
 Default commit is autocommit after each row (no explicit transactions)
-
-Journal mode  can be: DELETE | TRUNCATE | PERSIST | MEMORY |  OFF.  (WAL mode is not supported in WASM)
-Synch mode can be: 
+* '''Commit mode''': default is insert one at a time, with autocommit after each; "1x1" is single row inserts all in a single transaction.
+* '''Journal mode'''  can be: DELETE | TRUNCATE | PERSIST | MEMORY |  OFF.  (WAL mode is not supported in WASM)
+* '''Synch mode''' can be: 
 
 {| class="wikitable" style="text-align:center"
 |+ DB import timings to OPFS (windows 10 x64) idalias (450kB)
 ! commit mode !! Journal mode !! synch:EXTRA !!  synch:FULL !!  synch:NORMAL !!  synch:OFF 
 |-
-! default !! DELETE (dflt) || 123 ||  ||  ||
+! default !! DELETE (dflt) ||  || 123 ||  || 1
 |-
-!  default !! PERSIST || ||  ||  ||
+!  default !! PERSIST || ||  ||  || 1
 |-
-!  default !! TRUNCATE  || ||  ||  ||
+!  default !! TRUNCATE  || ||  ||  || 1
 |-
-!  default !! MEMORY  || ||  ||  ||
+!  default !! MEMORY  || ||  ||  || 1
+|-
+! 1 x 1 !! DELETE (dflt) ||  || 123 ||  || 1
+|-
+!  1 x 1!! PERSIST || ||  ||  || 1
+|-
+!  1 x 1!! TRUNCATE  || ||  ||  || 1
+|-
+!  1 x 1!! MEMORY  || ||  ||  || 1
+|-
 |-
 |}
 
