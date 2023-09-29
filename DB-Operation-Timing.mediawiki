@@ -7,27 +7,16 @@ Journal mode  can be: DELETE | TRUNCATE | PERSIST | MEMORY |  OFF.  (WAL mode is
 Synch mode can be: 
 
 {| class="wikitable" style="text-align:center"
-|+ DB import timings to OPFS (windows 10 x64)
-! commit mode !! Journal mode !! synch:EXTRA !!  synch:FULL !!  synch:NORMAL !!  synch:OFF !! IO vol <br/>MBytes
+|+ DB import timings to OPFS (windows 10 x64) idalias (450kB)
+! commit mode !! Journal mode !! synch:EXTRA !!  synch:FULL !!  synch:NORMAL !!  synch:OFF 
 |-
-! default !! DELETE (dflt)!! 
-| 123 ||  || 0.45
+! default !! DELETE (dflt) || 123 ||  ||  ||
 |-
-!  default !! PERSIST !! full
-| || ||
+!  default !! PERSIST || ||  ||  ||
 |-
-!  default !! TRUNCATE !! full
-| || ||
+!  default !! TRUNCATE  || ||  ||  ||
 |-
-!  large blocks !! WAL !! full
-| not supported || ||
-|-
-!  large blocks !! DELETE !! full
-| <1 || 1 || too small || too small
-| too small|| 1.5?
-|-
-!  default !! MEMORY !! full
-| 30|| 260 || 1.0 
+!  default !! MEMORY  || ||  ||  ||
 |-
 |}
 
