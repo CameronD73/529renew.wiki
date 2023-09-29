@@ -3,8 +3,8 @@ Start timing the import of a 529 export, 2581 rows into IDalias.
 
 Default commit is autocommit after each row (no explicit transactions)
 * '''Commit mode''': default is insert one at a time, with autocommit after each; "1x1" is single row inserts all in a single transaction.
-* '''Journal mode'''  can be: DELETE | TRUNCATE | PERSIST | MEMORY |  OFF.  (WAL mode is not supported in WASM)
-* '''Synch mode''' can be: 
+* '''Journal mode'''  can be: DELETE (default) | TRUNCATE | PERSIST | MEMORY |  OFF.  (WAL mode is not supported in WASM)
+* '''Synch mode''' can be: EXTRA | FULL (default) | NORMAL | OFF
 
 {| class="wikitable" style="text-align:center"
 |+ DB import timings to OPFS (windows 10 x64) idalias (450kB)
