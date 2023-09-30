@@ -9,9 +9,10 @@ The _DNAmatch_ table contains match data between any two testers of interest, wh
 ## proposed tables
 ### profiles
 ``` SQL
-    IDprofile   TEXT
+    IDprofile   TEXT (P.K.)
+    pname       TEXT UNIQUE not NULL
 ```
-Simply the UIDs of each kit managed under this account
+Simply the UIDs of each kit managed under this account, along with a short name the user can use to identify the kit (does not have to match the name in the idalias table)
 ### idalias
 Unique data for a single person who has done a DNA test with 23 and Me.
 ``` SQL
