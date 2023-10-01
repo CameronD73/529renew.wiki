@@ -29,6 +29,7 @@ Comments entered on 23 and Me are specific to a relative _in relation to a profi
 ``` SQL
     IDprofile    TEXT PK,       -- the ID of the profile person
     IDrelative   TEXT  PK,      -- the unique ID of the tester who shares DNA with the profile
+    ICWScanned   INTEGER        -- boolean
     datescanned  TEXT,          -- the date this pair was last scanned for relatives in common
     comment      TEXT,          -- the comment field from the import
     side         TEXT,          -- if maternal/paternal has been indicated.
