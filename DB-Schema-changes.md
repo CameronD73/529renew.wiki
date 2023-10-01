@@ -41,7 +41,7 @@ There is usually  one record for each pair of people, but can be two if they swi
     ID2     TEXT  PK,       -- the unique ID of tester 2
     ishidden  INTEGER PK,      -- 0 if segments are available, 1 if segment details are hidden
     pctshared  REAL,        -- the percent shared dna
-    cM         REAL         -- the calculated or supplied centiMorgan value
+    cMtotal    REAL         -- the calculated or supplied centiMorgan value
     nsegs      INTEGER      -- the number of shared segments
     hasSegs    INTEGER      -- boolean - 1 if we have stored matching segment data
     lastdate     TEXT       -- date of last update
