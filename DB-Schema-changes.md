@@ -52,9 +52,10 @@ There is usually  one record for each pair of people, but can be two if they swi
 Data for one shared segment of DNA between two testers.
 There is one record for each segment.
 23andMe reports "any" and "full-match" segments separately and for a full-match, such as between siblings,
-there will also be a separate entry (usually bigger) in the "any" category
+there will also be a separate entry (usually bigger) in the "any" category.
+The full-ibd information is not planned to be used, but at least keeping track of them separately can avoid conflicts in primary keys.
 
-ID1 and ID2 are in alphabetical order to make later search easier.
+ID1 and ID2 are always saved in alphabetical order to make later search easier.
 
 ``` SQL
     ID1     TEXT  PK,       -- the unique ID of tester 1
