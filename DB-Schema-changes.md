@@ -48,9 +48,11 @@ There is usually  one record for each pair of people, but can be two if they swi
     lastdate     TEXT       -- date of last update
 ```
 
-### ibdsegs
+### ibdsegs, ibdsegsFull
 Data for one shared segment of DNA between two testers.
 There is one record for each segment.
+23andMe reports "any" and "full-match" segments separately and for a full-match, such as between siblings,
+there will also be a separate entry (usually bigger) in the "any" category
 
 ID1 and ID2 are in alphabetical order to make later search easier.
 
