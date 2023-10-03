@@ -1,4 +1,4 @@
-This page relates to version 2 of 529renew.
+This page relates to version 1 of 529renew, which was based on the webSQL database API.
 
 **It is now obsolete**, because the process with sqlite-wasm imposed major changes.
 
