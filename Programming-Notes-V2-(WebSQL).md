@@ -1,4 +1,4 @@
-This all relates to 529renew, although some parts may have changed slightly since this page was written.
+This page all relates to version 2 of 529renew. **It are now obsolete**, because the process with sqlite-wasm imposed major changes.
 
 # triangulation sequence
 The process is so convoluted, with switching between 23andMe and extension space, mesage passing, and callbacks across each space, that I have to make these notes to remind myself..
