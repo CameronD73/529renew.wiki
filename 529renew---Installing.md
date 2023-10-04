@@ -5,7 +5,7 @@ There are two methods: the standazrd one is via the Chrome Store. The second (De
 If you already have _529 and You_ installed then you should install into a new Chrome profile ([see section below](#create-a-new-browser-profile))
 * Go to the Chrome store and search for 529renew.
 * Install
-* it will warn about having the ability to modify wbe pages (this is to insert buttons and such like)
+* it will warn about having the ability to modify web pages (this is to insert buttons and such like)
 * it also warns about having the ability to search your history (I have no idea where this comes from - we don't ask for it and as far as I know it doesn't do it)
 The extension ID is hgckkjajmcmbificinfabmaelboedjic.
 
