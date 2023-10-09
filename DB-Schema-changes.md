@@ -83,6 +83,7 @@ _**to be decided**_: how to handle if more than one is a profile person.
 ```
 This table records all the 3-way ICW values reported by 23 and Me, and whether there is actually any overlapping match for all 3 testers.
 We have to allow for the possibility of multiple records for one set of 3 people, especially when two may be closely related.
+Consequently, we leave ROWID as the primary key and impose no uniqueness constraints (or it would have to be p1, id2, id3, chromosome, start)
 
 ### ICWSegXref
 ``` SQL
