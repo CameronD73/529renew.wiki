@@ -77,9 +77,9 @@ _**to be decided**_: how to handle if more than one is a profile person.
     IDprofile   TEXT,          -- the ID of the profile person
     ID2         TEXT,          -- the ID of the first relative 
     ID3         TEXT,          -- the ID of the 3rd tester
-    chromosome  INTEGER        -- either NULL (we don't know), or 0 (there is no overlap found), or a chromosome on which the 3-way overlap (quasi-triangulation) occurs
-    start       INTEGER,       -- the MBase address of the start of the mutual overlap region
-    end         INTEGER        -- the MBase address of the end of the mutual overlap region
+    chromosome  INTEGER        -- either -1 (we don't know), or 0 (there is no overlap found), or a chromosome on which the 3-way overlap (quasi-triangulation) occurs
+    start       INTEGER,       -- the MBase address of the start of the mutual overlap region (or zero)
+    end         INTEGER        -- the MBase address of the end of the mutual overlap region (or zero)
 ```
 This table records all the 3-way ICW values reported by 23 and Me, and whether there is actually any overlapping match for all 3 testers.
 We have to allow for the possibility of multiple records for one set of 3 people, especially when two may be closely related.
