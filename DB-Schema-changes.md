@@ -21,6 +21,7 @@ Unique data for a single person who has done a DNA test with 23 and Me.
     "date"   TEXT,          -- the date they were added to the DB
     hapMat   TEXT,          -- maternal haplogroup
     hapPat   TEXT,          -- maternal haplogroup
+    bYear    INTEGER        -- a birth year, if they have shared it.
 ```
 
 ### DNArelatives
