@@ -51,10 +51,12 @@ There is usually  one record for each pair of people, but can be two if they swi
 
 ### ibdsegs, ibdsegsFull
 Data for one shared segment of DNA between two testers.
-There is one record for each segment.
-23andMe reports "any" and "full-match" segments separately and for a full-match, such as between siblings,
-there will also be a separate entry (usually bigger) in the "any" category.
-The full-ibd information is not planned to be used, but at least keeping track of them separately can avoid conflicts in primary keys.
+There is one record for each segment reported by 23andMe .
+23andMe reports "any" and "full-match" segments separately where I use "any" to mean at least half-IBD match.
+Where a particular segment is reported as a "full-IBD" match, such as between siblings,
+there will also be a separate entry in the "any" category that covers the same range as the full segment (and is often larger).
+There is no plan to use the full-ibd information,
+but at least keeping track of them separately can avoid conflicts in primary keys and will reduce redundant information in GDAT.
 
 ID1 and ID2 are always saved in alphabetical order to make later search easier.
 
