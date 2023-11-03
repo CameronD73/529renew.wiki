@@ -26,7 +26,7 @@ Unique data for a single person who has done a DNA test with 23 and Me.
 
 ### DNArelatives
 Information about relationship between a profile person and another tester (everybody who has a line on 23andMe's "DNA Relatives" page. There is exactly one record for each such pair of people.
-Comments entered on 23 and Me are specific to a relative _in relation to a profile_, so cannot be in idalias table.
+Comments entered on 23 and Me are specific to a relative _in relation to a profile_, so cannot be in idalias table because that table only has one record per tester.
 ``` SQL
     IDprofile    TEXT PK,       -- the ID of the profile person
     IDrelative   TEXT  PK,      -- the unique ID of the tester who shares DNA with the profile
