@@ -5,4 +5,4 @@ This page was created initially for communication of notes regarding development
 
 Edit this page as you see fit, preferably using [Markdown](https://help.github.com/articles/github-flavored-markdown/) syntax, not HTML. To add a new page, reference it within brackets, e.g.: [SamplePage] and then use parenthesis to name the new page.  You will see plenty of examples when you edit this page.
 
-
+Use the table of contents on the right for navigation.
