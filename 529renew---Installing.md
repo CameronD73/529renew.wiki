@@ -49,7 +49,7 @@ It will also reduce the chance of any conflicts between this installation of the
 * Irrespective of which installation process you follow, the first time you install the extension it will open a new tab labelled "_529Renew Results_" to create a blank database. It will pop up a message box telling you so, and you will need to click "OK" to continue.
 * The next thing you should do is import your previous database contents from 529 and You.
 
-# Database Import
+# Database Import (Obsolete pathway)
 * 529renew has a somewhat different database format from that of 529 and You. This is detailed elsewhere in this wiki - most data is the same but it means you cannot simply copy over the old database file.
 * This means you need to reimport your data to easily populate the database with all the matches you carefully obtained with 529 and You.
 * The file that you need to import is the CSV file that you previously exported for GDAT from _529 and You_. If you have been using 529 and You for a long time then you may have some "build 36" records. The exports from 529 and You could be from either build 36 or from build 37 but not both in the one file. The files do not contain the build info so you have to know if the file is build 37 or not.  _Any file you import will be assumed to be build 37_.
