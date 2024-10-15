@@ -80,7 +80,7 @@ _**to be decided**_: how to handle if more than one is a profile person.
     IDprofile   TEXT,          -- the ID of the profile person
     ID2         TEXT,          -- the ID of the first relative 
     ID3         TEXT,          -- the ID of the 3rd tester
-    chromosome  INTEGER        -- either -1 (we don't know), or 0 (there is no overlap found), or a chromosome on which the 3-way overlap (quasi-triangulation) occurs
+    chromosome  INTEGER        -- either -2 (one is hidden), -1 (we don't know), or 0 (there is no overlap found), or a chromosome on which the 3-way overlap (quasi-triangulation) occurs
     start       INTEGER,       -- the MBase address of the start of the mutual overlap region (or zero)
     end         INTEGER        -- the MBase address of the end of the mutual overlap region (or zero)
 ```
