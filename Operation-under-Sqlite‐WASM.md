@@ -29,3 +29,16 @@ This button will store any useful data in DB
   * if DNArelatives entry already exists then side, notes are updated if they were previously emepty
   * insert(ignore) DNAmatches summary between profile and relative (pct chared, cM, n segs)
 returns a count of updates
+
+# DNA Relative profile page
+These pages have /profile/xxxx in the url.
+
+The main content code attached to the relative profile page  is in _save_sesegments.js_ (even though there are no segments atm)
+
+## Profile page startup
+When the page code is loaded and run, it extracts the profile and Match UID and name and then
+* sends a _"get_ICW_prelude"_ message to teh results tab.
+* this passes details to the DB worker with the same message code
+* the worker calls DBwasm.getICWPrelude()
+* DBwasm.getICWPrelude
+* the worker returns a message type _"DBwasm.getICWPrelude"_ with the matching rows from the DB lookup
