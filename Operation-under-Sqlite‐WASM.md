@@ -40,5 +40,11 @@ When the page code is loaded and run, it extracts the profile and Match UID and 
 * sends a _"get_ICW_prelude"_ message to teh results tab.
 * this passes details to the DB worker with the same message code
 * the worker calls DBwasm.getICWPrelude()
-* DBwasm.getICWPrelude
-* the worker returns a message type _"ICWPrelude_return"_ with the matching rows from the DB lookup
+* DBwasm.getICWPrelude does the following using profileID and matchID
+  * get table of all in DNAmatch who match the profileID
+  * get table of all in DNAmatch who match the matchID
+  * get all entries in ICWsets between profile, match and 3rd person.
+  * returns the 3 tables
+* the worker then passes a message type _"ICWPrelude_return"_ with the those tables from the DB lookup
+* it send a message back to the originating page, read by the _save_segments_ code
+* the return tables are is applied into the profileMatchesMap, matchMatchesMap, and sharedSegMapMap
