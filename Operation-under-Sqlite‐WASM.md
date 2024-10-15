@@ -24,7 +24,8 @@ This button will store any useful data in DB
 *  inserts(ignore) profile if a new one is found
 * inserts(ignore) idalias table with name and date of the profile person.
 * for each relative, 
-* * inserts(ignore) alias table
-* * inserts(ignore) DNArelatives  table with side, notes
-* if 
-
+  * inserts(ignore) alias table
+  * inserts(ignore) DNArelatives  table with side, notes
+  * if DNArelatives entry already exists then side, notes are updated if they were previously emepty
+  * insert(ignore) DNAmatches summary between profile and relative (pct chared, cM, n segs)
+returns a count of updates
