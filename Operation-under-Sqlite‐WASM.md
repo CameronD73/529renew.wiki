@@ -1,0 +1,30 @@
+The conversion from WebSQL to Sqlite-WASM was anything but trivial, as the restrictions imposed by each module meant a simple translation layer was not possible.
+WebSQL is entirely asynschronous. WASM calls are synchronous, but the process is made asynch by forcing wasm to run in a worker.
+But workers cannot use callbacks to non-worker code, so we need a system of forward and return messages.
+
+This documentation summarises the message passing process just for my benefit.
+
+The __Results Tab__ handles message passing to and from the DB worker.
+
+# Main Page (DNA Relatives)
+The Gather-529 button updates the DB with content of DNA matches.
+
+The main content code attached to the relatives list is in _scan_relatives.js_
+
+It apparently has to reload the entire list (1500) from the Ajax call as this js code cannot access the original download.
+The callback fill_relative_details() is made when download completed.
+This fills a relativesMap with data indexed by the UID, including data which has not been allowed for in the DB.
+
+## Gather-529
+This button will store any useful data in DB
+1. pass message "process_relatives" to results tab, with relatives data (It was a Map, but that cannot be passed across messages, so done as array)
+1. forward same message to DBworker.
+1. in worker.js, "process_relatives" message passes args to DBwasm.processRelatives()
+1. in dbcode.js,
+*  inserts(ignore) profile if a new one is found
+* inserts(ignore) idalias table with name and date of the profile person.
+* for each relative, 
+* * inserts(ignore) alias table
+* * inserts(ignore) DNArelatives  table with side, notes
+* if 
+
