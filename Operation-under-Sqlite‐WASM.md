@@ -41,4 +41,4 @@ When the page code is loaded and run, it extracts the profile and Match UID and 
 * this passes details to the DB worker with the same message code
 * the worker calls DBwasm.getICWPrelude()
 * DBwasm.getICWPrelude
-* the worker returns a message type _"DBwasm.getICWPrelude"_ with the matching rows from the DB lookup
+* the worker returns a message type _"ICWPrelude_return"_ with the matching rows from the DB lookup
