@@ -30,14 +30,16 @@ This button will store any useful data in DB
   * insert(ignore) DNAmatches summary between profile and relative (pct chared, cM, n segs)
 returns a count of updates
 
-# DNA Relative profile page
-These pages have /profile/xxxx in the url.
+# DNA Match page
+These pages have /profile/xxxx in the url, so they are sometimes referred to as profile pages,
+however the term "profile" should be reserved for the DNA testers that are managed by this account.
+These pages are for a relative who matches the specified profile person.
 
 The main content code attached to the relative profile page  is in _save_sesegments.js_ (even though there are no segments atm)
 
-## Profile page startup
+## Match page startup
 When the page code is loaded and run, it extracts the profile and Match UID and name and then
-* sends a _"get_ICW_prelude"_ message to teh results tab.
+* sends a _"get_ICW_prelude"_ message to the results tab.
 * this passes details to the DB worker with the same message code
 * the worker calls DBwasm.getICWPrelude()
 * DBwasm.getICWPrelude does the following using profileID and matchID
@@ -48,3 +50,9 @@ When the page code is loaded and run, it extracts the profile and Match UID and 
 * the worker then passes a message type _"ICWPrelude_return"_ with the those tables from the DB lookup
 * it send a message back to the originating page, read by the _save_segments_ code
 * the return tables are is applied into the profileMatchesMap, matchMatchesMap, and sharedSegMapMap
+
+## Run Triangulation
+At this stage (2024) there are no triangulations, so it is really just collecting ICW data.
+
+* get extra data from match - this includes maternal and paternal haplogroups
+* get the list of 10
