@@ -42,7 +42,8 @@ When the page code is loaded and run, it extracts the profile and Match UID and 
 * sends a _"get_ICW_prelude"_ message to the results tab.
 * this passes details to the DB worker with the same message code
 * the worker calls DBwasm.getICWPrelude()
-* DBwasm.getICWPrelude does the following using profileID and matchID
+* DBwasm.getICWPrelude does the following using profileID and matchID 
+  * updates new profiles
   * get table of all in DNAmatch who match the profileID
   * get table of all in DNAmatch who match the matchID
   * get all entries in ICWsets between profile, match and 3rd person.
@@ -55,4 +56,5 @@ When the page code is loaded and run, it extracts the profile and Match UID and 
 At this stage (2024) there are no triangulations, so it is really just collecting ICW data.
 
 * get extra data from match - this includes maternal and paternal haplogroups
+  * update haplogroup info
 * get the list of 10
