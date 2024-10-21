@@ -22,6 +22,10 @@ Unique data for a single person who has done a DNA test with 23 and Me.
     hapMat   TEXT,          -- maternal haplogroup
     hapPat   TEXT,          -- maternal haplogroup
     bYear    INTEGER        -- a birth year, if they have shared it.
+    sex      TEXT
+    familySurnames   TEXT   -- null if no values are given, otherwise json-encoded array of names
+    familyLocations  TEXT   -- null if no values are given, otherwise json-encoded array of places
+    familyTreeURL    TEXT   -- null if no values are given, the url listed for a person's external tree
 ```
 
 ### DNArelatives
@@ -30,7 +34,8 @@ Comments entered on 23 and Me are specific to a relative _in relation to a profi
 ``` SQL
     IDprofile    TEXT PK,       -- the ID of the profile person
     IDrelative   TEXT  PK,      -- the unique ID of the tester who shares DNA with the profile
-    ICWScanned   INTEGER        -- boolean - if we have done a "triangulation" run of ICWs for this profile/relative pair.
+    ICWScanned   INTEGER        -- null if unscanned; 1 if ICWs between this relative and profile have been scanned
+                                -- 3 - if we have done a "triangulation" run of ICWs for this profile/relative pair.
     datescanned  TEXT,          -- the date this pair's  relatives in common were last checked for triangulations.
     comment      TEXT,          -- the comment field from the import
     side         TEXT,          -- if maternal/paternal has been indicated.
@@ -47,6 +52,8 @@ There is usually  one record for each pair of people, but can be two if they swi
     nsegs      INTEGER      -- the number of shared segments
     hasSegs    INTEGER      -- boolean - 1 if we have stored matching segment data
     lastdate     TEXT       -- date of last update
+    largestSeg   REAL       -- the size in cM of the largest shared segment between these two testers.
+    predictedRel  TEXT      -- the "predicted relationship" 23 and me suggests between these two
 ```
 
 ### ibdsegs, ibdsegsFull
