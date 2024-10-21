@@ -16,7 +16,7 @@ Google and others offers lots of less than optimim suggestions:
 ## Sqlite3-wasm
 * intro by Google on [sqlite-wasm + OPFS](https://developer.chrome.com/blog/sqlite-wasm-in-the-browser-backed-by-the-origin-private-file-system/)
 * There is a [Google blog on migration](https://developer.chrome.com/blog/from-web-sql-to-sqlite-wasm/]) but it is just about transferring your data rather than the code.
-* [Documentation by SQLite.org](https://sqlite.org/wasm/doc/trunk/index.md)
+* [Documentation by SQLite.org](https://sqlite.org/wasm/doc/trunk/index.md).   The code developed here specifically uses [the oo1 API](https://sqlite.org/wasm/doc/trunk/api-oo1.md), so go there for the most useful docs.
 * There is a lot of contradictory "advice" popping up, because the WASM concept seems to be focussed on code supplied by original web pages, rather than extensions.  For example, "wasm files must be loaded from a remote web server (that supports specific header options)", and "wasm files for an extension cannot be loaded from a remote server".
 * a Worker thread is required for OPFS  operation.
 * concurrent access is [regarded by sqlite as being somewhat flakey](https://sqlite.org/wasm/doc/trunk/persistence.md#opfs-locking).
