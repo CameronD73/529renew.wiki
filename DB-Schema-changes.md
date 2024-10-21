@@ -39,6 +39,7 @@ Comments entered on 23 and Me are specific to a relative _in relation to a profi
     datescanned  TEXT,          -- the date this pair's  relatives in common were last checked for triangulations.
     comment      TEXT,          -- the comment field from the import
     side         TEXT,          -- if maternal/paternal has been indicated.
+    knownRel     TEXT           -- if tester has assigned a known family relationship between profile and tester - else emepty string
 ```
 ### DNAmatches
 data for any two people who share DNA.
