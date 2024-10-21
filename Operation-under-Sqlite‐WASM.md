@@ -2,7 +2,7 @@ The conversion from WebSQL to Sqlite-WASM was anything but trivial, as the restr
 WebSQL is entirely asynschronous. WASM calls are synchronous, but the process is made asynch by forcing wasm to run in a worker.
 But workers cannot use callbacks to non-worker code, so we need a system of forward and return messages.
 
-This documentation summarises the message passing process just for my benefit.
+This documentation summarises the message passing process just for my benefit.  **It is _very_ incomplete**
 
 The __Results Tab__ handles message passing to and from the DB worker.
 
