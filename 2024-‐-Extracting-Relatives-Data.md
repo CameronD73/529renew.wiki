@@ -23,7 +23,8 @@ Remember: it is very easy to backup and to restore a working database. If you ma
 1. At this stage you have a list of basic information about each match, plus a copy of internal messages. Not all of the information is stored - for example grandparents' birthplaces are not saved.
 1. Now you can press the "Scan ICWs", which will record ICW's, haplogroups, and family tree urls (if any). This will take a long time (hours) based partly on the deliberate delays imposed to avoid triggering 23andMe's high data rate lockouts but mainly that is how long it takes the servers to provide the data.
 1. Progress is indicated by adding the current relative's name to the button and also by adding a line to the bottom of the 529Renew Results page. Any lines there with red backgrounds indicate errors of some form - some will be fatal, some not.
-1. The scan process seems to be fairly robust, and you can safely view other pages (in separate tabs) and the 529Renew popup page. What you cannot do is refresh either the DNA Relatives or the 529 Results page - either will cause the scan to stop.
+1. The scan process seems to be fairly robust, and you can safely view other pages (in separate tabs) and the 529Renew popup page. What you cannot do is refresh either the DNA Relatives or the 529 Results page - either will cause the scan to stop.  The cleanest way if you want to stop the scanning is the refresh the _DNA Relatives_ page.
+1. One commonly seen http error is 500 (internal server error), which indicates a problem with the 23andMe server. Try again in 5 minutes.  All http errors will cause the scan to stop running.
 1. If the scan stops for any reason then you should save a backup of the DB and then refresh the DNArelatives page. Those relatives already scanned should now be shown with a green background. Simply click the "Scan ICWs" button again and it will start where it left off. In other words, it will not rescan any combination of tester and dna relative that it has already scanned.
 1. When all relatives have been scanned for ICWs, the button will change to "scan complete". If the same name stays for minutes (10s per match is typical - 1 minute might be too long) then you can assume something has gone wrong.
 1. Now select another test profile and repeat the scan for ICWs.
@@ -36,4 +37,4 @@ I would strongly recommend using separate browser profiles in each set of kits -
 1. Save the database, and name it carefully
 1. Go back to step 1 - and start a new DB.
 1. Any time you need to check who is in this DB, the 529 Settings pop-up page lists the testers in this profile - scroll down and look for the table of "Profile Kits"
-You can switch DBs any time you are not scanning, but make sure you back up the old one before overwriting with the other. What could possibly go wrong? I still recommend using separate browser profiles.
+1. You can switch DBs any time you are not scanning, but make sure you back up the old one before overwriting with the other. What could possibly go wrong? I still recommend using separate browser profiles.
