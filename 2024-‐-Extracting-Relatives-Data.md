@@ -1,0 +1,39 @@
+# Detailed setup instructions (October 2024 conditions)
+Instructions on this page relate to recording and saving data related to your DNA matches, excluding the DNA segment details, which are currently not available).
+
+You will find some documentation (and source code) at [the 529Renew page on GitHub.](https://github.com/CameronD73/529renew?tab=readme-ov-file#status-october-2024). Instructions on this page will assume you have read at least the installation instructions there, and have pinned the 529Renew icon.
+
+The operating buttons required here are:
+
+1. **DNA Relatives page**: "_529-Gather_" and "_scan ICWs_"
+1. **529Renew Results tab**: A line of 3 buttons under "Database", labelled : "Backup Sqlite DB", "Restore Sqlite DB" and "Delete 529Renew DB
+1. **529Renew Results tab**: A button (or more) under "Export 23andMe misc data" (coming in next release)
+1. There is no need to go to any DNA match's profile page, nor do you need to click the "Find Relatives in Common" button (which was required for triangulation searches).
+
+# Current status of DNA matching on 23 and Me
+This extension was rendered close to useless in November 2023 when 23 and Me "temporarily" dropped access to all useful information about DNA relatives. Nearly a year later and the chromosome browser remains blocked and this extension cannot carry out its original function. Instead it has been modified to allow you to save as much of the information that 23 and Me provides you.
+
+## Process to collect and save your data
+Remember: it is very easy to backup and to restore a working database. If you manage multiple, unrelated DNA test profiles then it might be simpler to use separate databases for unrelated kits - see below for more details.
+
+1. If you have any segment data from earlier use of 529Renew then use the "Backup Sqlite DB" button. I have done no testing to confirm whether the earlier data is completely compatible with the recent changes. That can only happen if the chromosome browser is ever returned.
+1. You can see a summary of the database content at any time by using the 529Renew button (left click) to get the Settings pop-up and scrolling to the bottom of the page under the options and settings. Useful tables are DNARels: how many relatives have been "gathered" (generally increemnts by 1500 per test profile); DNAMats: the dna match detail comparing two people (e.g. pct shared); idalias: the details of unique individuals - e.g. name, idali+hap: how many in idalias have haplogroup data; ICW3way:list of ICW sets.
+1. Go to the "View all DNA Relatives" page, wait some seconds for it to finish loading, and then press the "529-Gather" button near the bottom of the page. This should take a short time, and end up saying "529-Gather Done".
+1. Repeat this Gather step for each profile that you manage who are related (or even if they are not DNA-related but you want to keep all data in the one place)
+1. At this stage you have a list of basic information about each match, plus a copy of internal messages. Not all of the information is stored - for example grandparents' birthplaces are not saved.
+1. Now you can press the "Scan ICWs", which will record ICW's, haplogroups, and family tree urls (if any). This will take a long time (hours) based partly on the deliberate delays imposed to avoid triggering 23andMe's high data rate lockouts but mainly that is how long it takes the servers to provide the data.
+1. Progress is indicated by adding the current relative's name to the button and also by adding a line to the bottom of the 529Renew Results page. Any lines there with red backgrounds indicate errors of some form - some will be fatal, some not.
+1. The scan process seems to be fairly robust, and you can safely view other pages (in separate tabs) and the 529Renew popup page. What you cannot do is refresh either the DNA Relatives or the 529 Results page - either will cause the scan to stop.
+1. If the scan stops for any reason then you should save a backup of the DB and then refresh the DNArelatives page. Those relatives already scanned should now be shown with a green background. Simply click the "Scan ICWs" button again and it will start where it left off. In other words, it will not rescan any combination of tester and dna relative that it has already scanned.
+1. When all relatives have been scanned for ICWs, the button will change to "scan complete". If the same name stays for minutes (10s per match is typical - 1 minute might be too long) then you can assume something has gone wrong.
+1. Now select another test profile and repeat the scan for ICWs.
+1. When finished, save a backup of the DB and wait for the next upgrade to the extension to be able to export the results to CSV. If you are keen, you can use any of a number of free Sqlite client software programs to view the data and export your own. My choice is [DB Browser for SQLite](https://sqlitebrowser.org/)
+## Multiple unrelated kits
+I would strongly recommend using separate browser profiles in each set of kits - each browser profile maintains its own set of data storage, passwords, etc. However, if you do not wish to do it that way then it can also be done sequentially with a bit of care.
+### Sequential operation in one browser profile
+1. Create a new empty database by using the "Delete 529Renew Database" button
+1. Go through the scanning process outlined above.
+1. Save the database, and name it carefully
+1. Go back to step 1 - and start a new DB.
+1. Any time you need to check who is in this DB, the 529 Settings pop-up page lists the testers in this profile - scroll down and look for the table of "Profile Kits"
+You can switch DBs any time you are not scanning, but make sure you back up the old one before overwriting with the other. What could possibly go wrong? I still recommend using separate browser profiles.
