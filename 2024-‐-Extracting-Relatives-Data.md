@@ -31,7 +31,7 @@ If you manage _multiple, unrelated DNA test profiles_ then I strongly recommend 
 1. Now select another test profile and repeat the scan for ICWs.
 1. When finished, save a backup of the DB and wait for the next upgrade to the extension to be able to export the results to CSV. If you are keen, you can use any of a number of free Sqlite client software programs to view the data and export your own. My choice is [DB Browser for SQLite](https://sqlitebrowser.org/)
 ## Multiple unrelated kits
-I would strongly recommend using separate browser profiles in each set of kits - each browser profile maintains its own set of data storage, passwords, etc. However, if you do not wish to do it that way then it can also be done sequentially with a bit of care.
+I would strongly recommend using separate browser profiles in each set of kits _of **unrelated **testers_ - each browser profile maintains its own set of data storage, passwords, etc. However, if you do not wish to do it that way then it can also be done sequentially with a bit of care. It is difficult to say how many kits is a maximum
 ### Sequential operation in one browser profile
 1. Create a new empty database by using the "Delete 529Renew Database" button
 1. Go through the scanning process outlined above.
