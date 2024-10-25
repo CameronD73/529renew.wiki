@@ -8,14 +8,14 @@ The operating buttons required here are:
 1. **DNA Relatives page**: "_529-Gather_" and "_scan ICWs_"
 1. **529Renew Results tab**: A line of 3 buttons under "Database", labelled : "Backup Sqlite DB", "Restore Sqlite DB" and "Delete 529Renew DB
 1. **529Renew Results tab**: A button (or more) under "Export 23andMe misc data" (coming in next release)
-1. Previous use with triangulation searches required you to manually load each DNA match's profile page,. This is no longer needed, nor do you need to click the "Find Relatives in Common" button.
+1. Previous use with triangulation searches required you to manually load each DNA match's profile page. This is no longer needed, nor do you need to click the "Find Relatives in Common" button.
 
 # Current status of DNA matching on 23 and Me
 This extension was rendered close to useless in November 2023 when 23 and Me "temporarily" dropped access to all useful information about DNA relatives. Nearly a year later and the chromosome browser remains blocked and this extension cannot carry out its original function. Instead it has been modified to allow you to save as much of the information that 23 and Me provides you.
 
 ## Process to collect and save your data
 Remember: it is very easy to backup and to restore a working database.
-If you manage _multiple, unrelated DNA test profiles_ then I strongly recommend that you use separate databases for unrelated kits. While there is no fundamental problem saving unrelated profiles, the database may eventually become too large to save or restore. See below for more details.
+If you manage _multiple, unrelated DNA test profiles_ then I strongly recommend that you use separate databases for unrelated kits. While there is no fundamental problem saving unrelated profiles, the database may eventually become too large to save or restore. See [below for more details](#multiple-unrelated-kits).
 
 1. If you have any segment data from earlier use of 529Renew then use the "Backup Sqlite DB" button. I have done no testing to confirm whether the earlier data is completely compatible with the recent changes. That can only happen if the chromosome browser is ever returned.
 1. You can see a summary of the database content at any time by using the 529Renew button (left click) to get the Settings pop-up and scrolling to the bottom of the page under the options and settings. Useful tables are DNARels: how many relatives have been "gathered" (generally increemnts by 1500 per test profile); DNAMats: the dna match detail comparing two people (e.g. pct shared); idalias: the details of unique individuals - e.g. name, idali+hap: how many in idalias have haplogroup data; ICW3way:list of ICW sets.
