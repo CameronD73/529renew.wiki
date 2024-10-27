@@ -80,21 +80,26 @@ ID1 and ID2 are always saved in alphabetical order to make later search easier.
 
 
 ### ICWsets
-A set of 3-way in-common matches. there will be a single record.
-There is no real distinction between id2 and id3, so they are inserted in alphabetical order to make later search easier.
+A set of 3-way in-common matches. 
+There is no real distinction between id2 and id3, so they are inserted in alphabetical order to make later search easier (sometimes).
 
-_**to be decided**_: how to handle if more than one is a profile person.
+_**to be decided**_: how to handle if more than one is a profile person? at the moment two separate entries should exist for p1-p2-rel and p2-p1-rel
 ``` SQL
     IDprofile   TEXT,          -- the ID of the profile person
     ID2         TEXT,          -- the ID of the first relative 
     ID3         TEXT,          -- the ID of the 3rd tester
-    chromosome  INTEGER        -- either -2 (one is hidden), -1 (we don't know), or 0 (there is no overlap found), or a chromosome on which the 3-way overlap (quasi-triangulation) occurs
+    chromosome  INTEGER        -- one of the following: a chromosome on which the 3-way overlap (quasi-triangulation) occurs
+                               --                       0 - there is known to be no overlap
+                               --                       -1 - we don't know (from the days we could see DNA segs),
+                               --                       -2 - at least one tester has hidden dna
     start       INTEGER,       -- the MBase address of the start of the mutual overlap region (or zero)
     end         INTEGER        -- the MBase address of the end of the mutual overlap region (or zero)
 ```
 This table records all the 3-way ICW values reported by 23 and Me, and whether there is actually any overlapping match for all 3 testers.
 We have to allow for the possibility of multiple records for one set of 3 people, especially when two may be closely related.
 Consequently, we leave ROWID as the primary key and impose no uniqueness constraints (or it would have to be p1, id2, id3, chromosome, start)
+
+Now that all DNA is hidden, I don't think the distinction between chromosome -2 and -1 is clear-cut.
 
 ### ICWSegXref
 ``` SQL
