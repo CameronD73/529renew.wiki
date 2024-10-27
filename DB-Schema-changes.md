@@ -6,7 +6,7 @@ Whether the added complexity makes up for the more efficient storage remains to 
 A _Profile person_ refers to a DNA test kit that is managed under this account.
 The _DNArelative_ table contains data relating to a match between a profile person and one other.
 The _DNAmatch_ table contains match data between any two testers of interest, which may or may not include a profile person.
-## proposed tables
+## tables as at DB structure V3
 ### profiles
 ``` SQL
     IDprofile   TEXT (P.K.)
