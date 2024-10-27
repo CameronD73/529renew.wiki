@@ -13,6 +13,12 @@ You need to repeat the export for each profile of interest.
 - The file has a Byte-order-Mark header. This was not given in the original 23andMe exports, and caused MS-Excel to incorrectly interpret special characters like apostrophes, accented characters and non-Roman alphabets - unless you took special measures;
 - Family name lists and places are formatted differently.
 
+## Content of ICW export
+The name of the Profile person is used to create the file name, and the person is not identified in the file itself.
+- The other matches on each line are identifed as Relative1 and Relative2 (in case of name clashes, the each tester's unique ID is given at the end of each line
+- **Note** because of the way data is stored in the DB,  the presentation of Relative 1 and Relative 2 is in the order of their ID, _**not **the strength of their match_ to the profile person.  A close match as Relative 1 will be grouped near the top of the file, but other ICW to that person will also be scattered through the rest of the file as Relative 2.
+- For each set of three testers there are three 2-way comparisons, and for each comparison values are provided for total cM and number of segments. In most cases, there is no data for the number of segments between relative 1 and relative 2, in which case the cell says "null"
+- Column headings are labelled between the two testers: e.g. "_Prof to R1 cM_" gives the total cM between the profile person and Relative 1
 # Detailed setup instructions (October 2024 conditions)
 Instructions on this page relate to recording and saving data related to your DNA matches, excluding the DNA segment details, which are currently not available).
 
