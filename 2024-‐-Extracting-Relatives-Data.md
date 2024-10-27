@@ -1,3 +1,18 @@
+# Exporting this data
+Version 2.2.0 adds several options for exporting the data collected without DNA segment information:
+1. A Relatives list, in a CSV format that is similar, but not identical, to how 23andMe provided export of DNA Relative (details below)
+1. A _tab_-separated variable file with the same layout as above, in case the use of commas causes problems.
+1. A TSV list of all in-common-with sets of 3 testers. If the database includes DNA segment data from previous scans then those ICW will also be included.
+
+Both types of export require you to first select a profile person (DNA kit) from the drop-down list above the rows of buttons.
+You need to repeat the export for each profile of interest.
+
+## Differences in the DNA Relatives table are:
+- There is no DNA data, however the columns are still given as in the original;
+- An extra column at the end of each line shows the largest matching segment size in cM;
+- The file has a Byte-order-Mark header. This was not given in the original 23andMe exports, and caused MS-Excel to incorrectly interpret special characters like apostrophes, accented characters and non-Roman alphabets - unless you took special measures;
+- Family name lists and places are formatted differently.
+
 # Detailed setup instructions (October 2024 conditions)
 Instructions on this page relate to recording and saving data related to your DNA matches, excluding the DNA segment details, which are currently not available).
 
