@@ -1,4 +1,6 @@
 # Exporting this data
+Version 2.3.0 in early 2025 introduced extra export options **specifically for _GDAT_**. Those are listed [on a separate page](https://github.com/CameronD73/529renew/wiki/2025-%E2%80%90-Working-with-GDAT).
+
 Version 2.2.0 adds several options for exporting the data collected without DNA segment information:
 1. A Relatives list, in a CSV format that is similar, but not identical, to how 23andMe provided export of DNA Relative (details below)
 1. A _tab_-separated variable file with the same layout as above, in case the use of commas causes problems.
@@ -8,6 +10,7 @@ Both types of export require you to first select a profile person (DNA kit) from
 You need to repeat the export for each profile of interest.
 
 ## Differences in the DNA Relatives table are:
+The main differences in the file contents between the original relatives export from 23sndMe and the file produced by 529Renew are:
 - There is no DNA data, however the columns are still given as in the original;
 - An extra column at the end of each line shows the largest matching segment size in cM;
 - The file has a Byte-order-Mark header. This was not given in the original 23andMe exports, and caused MS-Excel to incorrectly interpret special characters like apostrophes, accented characters and non-Roman alphabets - unless you took special measures;
