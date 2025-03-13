@@ -4,8 +4,8 @@ There are two buttons added in V2.3.0 to help load data onto GDAT.
 These are on the row of buttons headed "Export (23andMe misc data)".
 
 The buttons are labelled:
-# **D'load GDAT Relatives** for a list of relatives to the specified profile person, and
-# **D'load GDAT ICW** for a set of data of in-common matches between two relatives. 
+1. **D'load GDAT Relatives** for a list of relatives to the specified profile person, and
+1. **D'load GDAT ICW** for a set of data of in-common matches between two relatives. 
 
 Both buttons operate on a default of exporting only those results that have changed since the previous export.
 To get a complete list hold down the shift-key while clicking on the button.
@@ -14,8 +14,8 @@ To get a complete list hold down the shift-key while clicking on the button.
 To get data into GDAT, you first need import templates. As of March 2025 these are not in the default GDAT installation so they need to be imported as custom templates.
 
 The text files are available from [The utilities section of the 529Renew source](https://github.com/CameronD73/529renew/tree/main/utils/GDAT_templates) and are named:
-# _1-Load 23andMe Relatives from 529.txt_  and
-# _2-Load 23andMe ICW from 529.txt_
+1. _1-Load 23andMe Relatives from 529.txt_  and
+1. _2-Load 23andMe ICW from 529.txt_
 You need to download these files to your computer.
 The number is to tell you in what order they should be used to import fresh data.
 
