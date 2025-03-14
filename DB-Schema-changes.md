@@ -26,6 +26,7 @@ Unique data for a single person who has done a DNA test with 23 and Me.
     familySurnames   TEXT   -- null if no values are given, otherwise json-encoded array of names
     familyLocations  TEXT   -- null if no values are given, otherwise json-encoded array of places
     familyTreeURL    TEXT   -- null if no values are given, the url listed for a person's external tree
+    lastUpdated      TEXT   -- value auto-updated by trigger when any part of record is updated - used to decide on saving
 ```
 
 ### DNArelatives
@@ -35,11 +36,12 @@ Comments entered on 23 and Me are specific to a relative _in relation to a profi
     IDprofile    TEXT PK,       -- the ID of the profile person
     IDrelative   TEXT  PK,      -- the unique ID of the tester who shares DNA with the profile
     ICWScanned   INTEGER        -- null if unscanned; 1 if ICWs between this relative and profile have been scanned
-                                -- 3 - if we have done a "triangulation" run of ICWs for this profile/relative pair.
+                                -- 3 - if we have done a "triangulation" run of ICWs for this profile/relative pair. (not yet implemented)
     datescanned  TEXT,          -- the date this pair's  relatives in common were last checked for triangulations.
     comment      TEXT,          -- the comment field from the import
     side         TEXT,          -- if maternal/paternal has been indicated.
     knownRel     TEXT           -- if tester has assigned a known family relationship between profile and tester - else emepty string
+    lastUpdated  TEXT           -- value auto-updated by trigger when any part of record is updated - used to decide on saving
 ```
 ### DNAmatches
 data for any two people who share DNA.
@@ -52,9 +54,10 @@ There is usually  one record for each pair of people, but can be two if they swi
     cMtotal    REAL         -- the calculated or supplied centiMorgan value
     nsegs      INTEGER      -- the number of shared segments
     hasSegs    INTEGER      -- boolean - 1 if we have stored matching segment data
-    lastdate     TEXT       -- date of last update
+    lastUpdated  TEXT       -- value auto-updated by trigger when any part of record is updated - used to decide on saving
     largestSeg   REAL       -- the size in cM of the largest shared segment between these two testers.
-    predictedRel  TEXT      -- the "predicted relationship" 23 and me suggests between these two
+    predictedRelOld  TEXT   -- the original "predicted relationship" 23 and me suggests between these two
+    predictedRel  TEXT      -- the "predicted relationship" 23 and me suggests (algorithm updated early 2025 and slowly rolled out).
 ```
 
 ### ibdsegs, ibdsegsFull
