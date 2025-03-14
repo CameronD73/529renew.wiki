@@ -35,8 +35,10 @@ Comments entered on 23 and Me are specific to a relative _in relation to a profi
 ``` SQL
     IDprofile    TEXT PK,       -- the ID of the profile person
     IDrelative   TEXT  PK,      -- the unique ID of the tester who shares DNA with the profile
-    ICWScanned   INTEGER        -- null if unscanned; 1 if ICWs between this relative and profile have been scanned
-                                -- 3 - if we have done a "triangulation" run of ICWs for this profile/relative pair. (not yet implemented)
+    ICWScanned   INTEGER        -- null if unscanned; bit-mapped value:
+                                    -- 1 if ICWs between this relative and profile have been scanned
+                                    -- 2 if we have done a "triangulation" run of ICWs for this profile/relative pair. (not yet implemented)
+                                    -- 8 if user requested a forced rescan
     datescanned  TEXT,          -- the date this pair's  relatives in common were last checked for triangulations.
     comment      TEXT,          -- the comment field from the import
     side         TEXT,          -- if maternal/paternal has been indicated.
