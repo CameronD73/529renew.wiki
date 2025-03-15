@@ -30,12 +30,15 @@ This button will store any useful data in DB
   * insert(ignore) DNAmatches summary between profile and relative (pct chared, cM, n segs)
 returns a count of updates
 
-# DNA Match page
-These pages have /profile/xxxx in the url, so they are sometimes referred to as profile pages,
-however the term "profile" should be reserved for the DNA testers that are managed by this account.
-These pages are for a relative who matches the specified profile person.
+# Scan ICWs button
 
-The main content code attached to the relative profile page  is in _save_sesegments.js_ (even though there are no segments atm)
+
+# DNA Match page
+These pages have _/profile/xxxx_ in the url, so they are sometimes referred to as profile pages,
+however the term "profile" is reserved in this code for the DNA testers that are managed by this account.
+These pages are for _a relative_ who matches the specified profile person.
+
+The main content code attached to the relative profile page  is in _save_segments.js_ (even though there are no segments atm)
 
 ## Match page startup
 When the page code is loaded and run, it extracts the profile and Match UID and name and then
@@ -49,11 +52,17 @@ When the page code is loaded and run, it extracts the profile and Match UID and 
   * get all entries in ICWsets between profile, match and 3rd person.
   * returns the 3 tables
 * the worker then passes a message type _"ICWPrelude_return"_ with the those tables from the DB lookup
-* it send a message back to the originating page, read by the _save_segments_ code
-* the return tables are is applied into the profileMatchesMap, matchMatchesMap, and sharedSegMapMap
+* it send a message back to the originating page, read by the _save_segments_ code. The message listener calls _load_match_cache_(payload)...
+### The  _load_match_cache_() Function
+Takes the returned tables/objects and loads the content into:
+* _profileMatchesMap_, contains objects of profileMatch data indexed by the Relative's ID
+* _matchMatchesMap_, contains objects of testers who are in common with with both the Profile person and the relative.data indexed by the Relative's ID, and
+* _sharedSegMapMap_, contains objects of profileMatch data indexed by the Relative's ID
 
-## Run Triangulation
-At this stage (2024) there are no triangulations, so it is really just collecting ICW data.
+## Triangulate into 529Renew
+At this stage (2024) there are no new triangulations, so it is really just collecting ICW data.
+
+The process is undertaken at _tr_el.onclick=_  but is blocked at the moment due to no chromosome data.
 
 * get extra data from match - this includes maternal and paternal haplogroups
   * update haplogroup info
