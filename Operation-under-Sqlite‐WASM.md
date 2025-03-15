@@ -41,7 +41,7 @@ user would not realise some fraction had not been rescanned and carry on.
 So, it requires another flag in the DB for each specific relative in the current list to the profile person.
 And more complicated code...
 * sends "_force_ICW_rescan_" message to resuls tab, thence to db-worker and DB code, which simply sets bit in DB.
-* on return
+* on return need to refresh  _triangMap _ before rejoining main path.
 
 ### `run_ICW_scan()` function
 * for every DNA relative (in _relativesMap_)
