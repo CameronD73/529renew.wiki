@@ -53,6 +53,7 @@ And more complicated code...
 * call `launch_next_icw_ajax_query()` which processes each entry in the icwQueue in turn
   * the callbacks when each part of the ajax completes save data for processing later. Each of those functions calls  `launch_next_icw_ajax_query()` to start the next step
 * the final step leads to `load_icw_list()`, which prepares the icwMap, as objects indexed by the match's ID
+
 This leads to `fill_ICW_details()`, which:
 * saves any haplogroup to DB
 * saved family tree url, if any
