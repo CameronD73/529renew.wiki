@@ -30,7 +30,33 @@ This button will store any useful data in DB
   * insert(ignore) DNAmatches summary between profile and relative (pct chared, cM, n segs)
 returns a count of updates
 
-# Scan ICWs button
+## Scan ICWs button
+### normal mode
+* calls `run_ICW_scan()`
+### shift-click mode (force rescan)
+Initially I was just going to set code to unconditionally rescan every relative.
+Then I realise that if anything went wrong then the only options were start again from the beginning or, more likely,
+user would not realise some fraction had not been rescanned and carry on.
+
+So, it requires another flag in the DB for each specific relative in the current list to the profile person.
+And more complicated code...
+* sends "_force_ICW_rescan_" message to resuls tab, thence to db-worker and DB code, which simply sets bit in DB.
+* on return
+
+### `run_ICW_scan()` function
+* for every DNA relative (in _relativesMap_)
+  * check value in _triangMap _- these flags determine if need to scan this relative - add to queue of relatives to be scanned if so indicated
+* do `next_relative_scan()`.  This function prepares the icwQueue with content for the next relative. The queue includes content to construct the url for the required ajax calls:
+  * ...//family_background/        - returns only a family tree url
+  * haplogroup                     - only if DNA sharing is enabled, otherwise the request returns a 403
+  * .../relatives_in_common/       - this retrieves data on _all_ in-common relatives, rather than 10 at a time.
+* call `launch_next_icw_ajax_query()` which processes each entry in the icwQueue in turn
+  * the callbacks when each part of the ajax completes save data for processing later. Each of those functions calls  `launch_next_icw_ajax_query()` to start the next step
+* the final step leads to `load_icw_list()`, which prepares the icwMap, as objects indexed by the match's ID
+This leads to `fill_ICW_details()`, which:
+* saves any haplogroup to DB
+* saved family tree url, if any
+* passes the message _"update_ICWs"_, along with the ICW array (which includes the pct shared and predicted relationship.)
 
 
 # DNA Match page
