@@ -6,7 +6,7 @@ Whether the added complexity makes up for the more efficient storage remains to 
 A _Profile person_ refers to a DNA test kit that is managed under this account.
 The _DNArelative_ table contains data relating to a match between a profile person and one other.
 The _DNAmatch_ table contains match data between any two testers of interest, which may or may not include a profile person.
-## tables as at DB structure V3
+## tables as at DB structure V5 (Mar 2025)
 ### profiles
 ``` SQL
     IDprofile   TEXT (P.K.)
@@ -40,8 +40,8 @@ Comments entered on 23 and Me are specific to a relative _in relation to a profi
                                     -- 2 if we have done a "triangulation" run of ICWs for this profile/relative pair. (not yet implemented)
                                     -- 8 if user requested a forced rescan
     datescanned  TEXT,          -- the date this pair's  relatives in common were last checked for triangulations.
-    comment      TEXT,          -- the comment field from the import
     side         TEXT,          -- if maternal/paternal has been indicated.
+    comment      TEXT,          -- the comment field from the import
     knownRel     TEXT           -- if tester has assigned a known family relationship between profile and tester - else emepty string
     lastUpdated  TEXT           -- value auto-updated by trigger when any part of record is updated - used to decide on saving
 ```
@@ -55,7 +55,7 @@ There is usually  one record for each pair of people, but can be two if they swi
     pctshared  REAL,        -- the percent shared dna
     cMtotal    REAL         -- the calculated or supplied centiMorgan value
     nsegs      INTEGER      -- the number of shared segments
-    hasSegs    INTEGER      -- boolean - 1 if we have stored matching segment data
+    hasSegs    INTEGER      -- boolean: 1 if we have stored matching segment data; 0 otherwise
     lastUpdated  TEXT       -- value auto-updated by trigger when any part of record is updated - used to decide on saving
     largestSeg   REAL       -- the size in cM of the largest shared segment between these two testers.
     predictedRelOld  TEXT   -- the original "predicted relationship" 23 and me suggests between these two
@@ -102,7 +102,7 @@ _**to be decided**_: how to handle if more than one is a profile person? at the 
 ```
 This table records all the 3-way ICW values reported by 23 and Me, and whether there is actually any overlapping match for all 3 testers.
 We have to allow for the possibility of multiple records for one set of 3 people, especially when two may be closely related.
-Consequently, we leave ROWID as the primary key and impose no uniqueness constraints (or it would have to be p1, id2, id3, chromosome, start)
+Consequently, we leave ROWID as the primary key and impose no uniqueness constraints (otherwise it would have to be p1, id2, id3, chromosome, start)
 
 Now that all DNA is hidden, I don't think the distinction between chromosome -2 and -1 is clear-cut.
 
