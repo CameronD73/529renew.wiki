@@ -10,13 +10,17 @@ The __Results Tab__ handles message passing to and from the DB worker.
 # Main Page (DNA Relatives)
 The main content code attached to the relatives list is in _scan_relatives.js_, which runs at document_idle.
 
-It apparently has to reload the entire list (1500) from the Ajax call as this js code cannot access the original download.
+It creates the 529renew buttons, but cannot yet place them since the paginator element is not attached to the page.
+Consequently the _add529Buttons_() routine loops at half second delays, waiting for the paginator to appear.
+
+It apparently has to reload the entire list (1500 to 5000) from the Ajax call as this js code cannot access the original download content from 23andMe's js code.
 The callback fill_relative_details() is made when download completed.
 This fills a relativesMap with data indexed by the UID, including data which has not been allowed for in the DB.
 
-The Gather-529 button updates the DB with content of DNA matches.
+The **529-Gather** button updates the DB with content of DNA matches.
+Then the **scan-ICWs** is used to load general data data for relatives as well as loading ICWs and relative cM matching.
 
-## Gather-529
+## 529-Gather
 This button will store any useful data in DB
 1. pass message "process_relatives" to results tab, with relatives data (It was a Map, but that cannot be passed across messages, so done as array)
 1. forward same message to DBworker.
@@ -70,6 +74,13 @@ The main content code attached to the relative profile page  is in _save_segment
 
 ## Match page startup
 When the page code is loaded and run, it extracts the profile and Match UID and name and then
+
+runs the get_ICW code
+
+## get_ICW code
+This preloads a cache with content that we already have in the DB.
+It is called from two pages.
+
 * sends a _"get_ICW_prelude"_ message to the results tab.
 * this passes details to the DB worker with the same message code
 * the worker calls DBwasm.getICWPrelude()
@@ -79,8 +90,9 @@ When the page code is loaded and run, it extracts the profile and Match UID and 
   * get table of all in DNAmatch who match the matchID
   * get all entries in ICWsets between profile, match and 3rd person.
   * returns the 3 tables
-* the worker then passes a message type _"ICWPrelude_return"_ with the those tables from the DB lookup
-* it send a message back to the originating page, read by the _save_segments_ code. The message listener calls _load_match_cache_(payload)...
+* the worker then passes a message type _"ICWPrelude_return"_ with those tables from the DB lookup
+* it sends a message back to the originating page, which is either the _scan_relatives_ or the _save_segments_ code. The message listener in either case calls _load_match_cache_(payload)...
+
 ### The  _load_match_cache_() Function
 Takes the returned tables/objects and loads the content into:
 * _profileMatchesMap_, contains objects of profileMatch data indexed by the Relative's ID
