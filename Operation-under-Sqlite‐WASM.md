@@ -11,12 +11,12 @@ The __Results Tab__ handles message passing to and from the DB worker.
 The main content code attached to the relatives list is in _scan_relatives.js_, which runs at document_idle.
 
 It calls _get_dna_cache_() to preload some data already stored in the DB.
-* uses the _get_ICW_prelude_ message passing code
+* uses the [_getICW code_](#get_icw-code) message passing code
 
 It creates the 529renew buttons, but cannot yet place them since the paginator element is not attached to the page.
 Consequently the _add529Buttons_() routine loops at half second delays, waiting for the paginator to appear.
 
-Before displaying anything, 23andMe's js code loads data for all DNA relatives (1500 to 5000) via several Ajax calls. It then applies display filters locally.
+Before displaying anything, 23andMe's own js code loads data for all DNA relatives (1500 to 5000) via several Ajax calls. It then applies display filters locally.
 The 529 code cannot access this data and so it has to reload the entire list (1500 to 5000) by duplicating the Ajax requests.
 To avoid clashing with the 23andMe calls, it waits until it knows that has finished (appearance of paginator).
 The json data from the ajax returns are processed into:
