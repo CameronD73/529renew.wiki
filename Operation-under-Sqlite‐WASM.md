@@ -139,3 +139,4 @@ The process is undertaken by clicking on "Triangulate into 529Renew", which trig
     * _ibdsegs_ - half and full (if any)
   * loop back to next IBD_query
 * repeat while next page button is available.
+* Finally, update ICWScanned value for the pair.
