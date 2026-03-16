@@ -11,7 +11,9 @@ The __Results Tab__ handles message passing to and from the DB worker.
 The main content code attached to the relatives list is in _scan_relatives.js_, which runs at document_idle.
 
 It calls _get_dna_cache_() to preload some data already stored in the DB.
-* uses the [_getICW code_](#get_icw-code) message passing code
+It uses the [_getICW code_](#get_icw-code) message passing code, but hte return values are not yet used in 529REnew (Mar 2026).
+
+After about 1 second it sends a message "requestTriangTable".
 
 It creates the 529renew buttons, but cannot yet place them since the paginator element is not attached to the page.
 Consequently the _add529Buttons_() routine loops at half second delays, waiting for the paginator to appear.
