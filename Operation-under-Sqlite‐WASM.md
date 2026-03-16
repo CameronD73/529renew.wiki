@@ -116,13 +116,26 @@ Takes the returned tables/objects and loads the content into:
 * _sharedSegMapMap_, contains objects of profileMatch data indexed by the Relative's ID
 
 ## Triangulate into 529Renew
-At this stage (2026) the chromosome segments are available to selected customers.
+At this time (Mar 2026) the chromosome segments are available to _selected_ customers.
 
-The process is undertaken at _tr_el.onclick=_ .
+Start with the page showing the (up to) 10 ICWs after manually clicking on "Find Relatives in Common"
 
-* get extra data from match - this includes maternal and paternal haplogroups
-  * update haplogroup info
-* get the list of 10
-* scan each ICW looking for the "compare" button.
-* if it exists then read and save the segments.
+The process is undertaken by clicking on "Triangulate into 529Renew", which triggers _tr_el.onclick..._ .
+* _process_settings_then_compare_() 
+* with the list of first 10 matches
+  * _runComparison()_ on the page contents, reading data on up to 10 ICWs
+    * add each one with DNA results to the queue (skip hidden or "connect to share" matches).
+* run _launch_next_IBD_query_() to start collecting.
+  * this calls _run_query_(), which sends message "checkIfInDatabase" to DB worker
+  * returns DB message "return_DBcheck" 
+  * which passes message "returnNeedCompare" to calling tab indicating if we already have segment data for this ICW match.
+  * if we do not have segs (needtocompare is true) then
+  * compose ajax request and assign callback function _makeSegmentSaver_() to handle reply.
+  * this creates array of matching segments and then
+  * sends message "storeSegments" to DB which calls function _storeSegments_()
+  * this builds message and posts "insertNewAliasAndSegs" message to DB worker.This adds content to db tables:
+    * _DNARelatives_
+    * _DNAmatches_
+    * _ibdsegs_ - half and full (if any)
+  * loop back to next IBD_query
 * repeat while next page button is available.
