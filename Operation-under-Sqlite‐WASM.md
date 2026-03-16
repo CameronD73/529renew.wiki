@@ -90,9 +90,9 @@ runs the get_ICW code
 
 ## get_ICW code
 This preloads a cache with content that we already have in the DB.
-It is called from two pages, in one of two different modes.
-1. _profileID_ defines the test profile, _matchID _is null: this loads all known matches
-1. _profileID_ defines the test profile, _matchID _defines the match person: this loads only the data relevant to the defined match.
+It is called from two pages, in one of two different modes, and in each case _profileID_ defines the test profile:
+1. _matchID_ is null: this loads all known matches
+1. _matchID_ defines the match person: this loads only the data relevant to the defined match, and includes extra segment ICW counts.
 
 * sends a _"get_ICW_prelude"_ message to the results tab.
 * this passes details to the DB worker with the same message code
