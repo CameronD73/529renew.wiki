@@ -10,12 +10,23 @@ The __Results Tab__ handles message passing to and from the DB worker.
 # Main Page (DNA Relatives)
 The main content code attached to the relatives list is in _scan_relatives.js_, which runs at document_idle.
 
+It calls _get_dna_cache_() to preload some data already stored in the DB.
+* uses the _get_ICW_prelude_ message passing code
+
 It creates the 529renew buttons, but cannot yet place them since the paginator element is not attached to the page.
 Consequently the _add529Buttons_() routine loops at half second delays, waiting for the paginator to appear.
 
-It apparently has to reload the entire list (1500 to 5000) from the Ajax call as this js code cannot access the original download content from 23andMe's js code.
-The callback fill_relative_details() is made when download completed.
-This fills a relativesMap with data indexed by the UID, including data which has not been allowed for in the DB.
+Before displaying anything, 23andMe's js code loads data for all DNA relatives (1500 to 5000) via several Ajax calls. It then applies display filters locally.
+The 529 code cannot access this data and so it has to reload the entire list (1500 to 5000) by duplicating the Ajax requests.
+To avoid clashing with the 23andMe calls, it waits until it knows that has finished (appearance of paginator).
+The json data from the ajax returns are processed into:
+* _relativesMap_ ; indexed by relativeID: most data related to the match between profile kit and this relative. It includes some data not saved to DB.
+* _notesMap_ ; indexed by relativeID: the user-notes created about this relative (specific to each profile kit)
+* _messagesMap_ ; indexed by relativeID: table of any messages exchanged between relative and tester or manager (not sure).
+
+The function _fill_relative_details_() is called when Ajax download completed, in order to adjust the display of visible relatives (background colour, added notes).
+That function is also called when the display changes (pagination, filtering, order change)
+
 
 The **529-Gather** button updates the DB with content of DNA matches.
 Then the **scan-ICWs** is used to load general data data for relatives as well as loading ICWs and relative cM matching.
@@ -79,17 +90,20 @@ runs the get_ICW code
 
 ## get_ICW code
 This preloads a cache with content that we already have in the DB.
-It is called from two pages.
+It is called from two pages, in one of two different modes.
+1. _profileID_ defines the test profile, _matchID _is null: this loads all known matches
+1. _profileID_ defines the test profile, _matchID _defines the match person: this loads only the data relevant to the defined match.
 
 * sends a _"get_ICW_prelude"_ message to the results tab.
 * this passes details to the DB worker with the same message code
 * the worker calls DBwasm.getICWPrelude()
-* DBwasm.getICWPrelude does the following using profileID and matchID 
+* DBwasm.getICWPrelude does the following using profileID and (optionally) matchID 
   * updates new profiles
   * get table of all in DNAmatch who match the profileID
-  * get table of all in DNAmatch who match the matchID
-  * get all entries in ICWsets between profile, match and 3rd person.
-  * returns the 3 tables
+  * if matchID is not null:
+    * get table of all in DNAmatch who match the matchID
+    * get all entries in ICWsets between profile, match and 3rd person.
+    * returns the 3 tables
 * the worker then passes a message type _"ICWPrelude_return"_ with those tables from the DB lookup
 * it sends a message back to the originating page, which is either the _scan_relatives_ or the _save_segments_ code. The message listener in either case calls _load_match_cache_(payload)...
 
