@@ -63,21 +63,27 @@ And more complicated code...
 * on return need to refresh  _triangMap _ before rejoining main path.
 
 ### `run_ICW_scan()` function
-* for every DNA relative (in _relativesMap_)
-  * check value in _triangMap _- these flags determine if need to scan this relative - add to queue of relatives to be scanned if so indicated
-* do `next_relative_scan()`.  This function prepares the icwQueue with content for the next relative. The queue includes content to construct the url for the required ajax calls:
+* for every DNA relative (in _relativesMap_) create a queue of relatives to scan
+  * check value in _triangMap _- these flags determine if need to scan this relative
+* start `next_relative_scan()`.
+
+_**next_relative_scan**_: Scan one relative
+
+This function prepares the _icwQueue_ with content for the next relative. The queue includes content to construct the url for the required ajax calls:
   * ...//family_background/        - returns only a family tree url
   * haplogroup                     - only if DNA sharing is enabled, otherwise the request returns a 403
   * .../relatives_in_common/       - this retrieves data on _all_ in-common relatives, rather than 10 at a time.
-* call `launch_next_icw_ajax_query()` which processes each entry in the icwQueue in turn
+* call `launch_next_icw_ajax_query()` which processes each entry in the _icwQueue_ in turn
   * the callbacks when each part of the ajax completes save data for processing later. Each of those functions calls  `launch_next_icw_ajax_query()` to start the next step
-* the final step leads to `load_icw_list()`, which prepares the icwMap, as objects indexed by the match's ID
+* processing data from the _relatives_in_common_ request passes the response to `load_icw_list()`, which prepares the icwMap, as objects indexed by the match's ID
 
-This leads to `fill_ICW_details()`, which:
-* saves any haplogroup to DB
-* saved family tree url, if any
+Completing all requests in the  _icwQueue_  leads to `fill_ICW_details()`, which:
+* saves any haplogroup to DB (using message "update_haplogroups")
+* saved family tree url, if any ( using message "update_familytree")
 * passes the message _"update_ICWs"_, along with the ICW array (which includes the pct shared and predicted relationship.)
+  * calls _DBwasm.updateICW_() 
 
+After programmed delay, call _next_relative_scan_() to initiate the next relative's scan.
 
 # DNA Match page
 These pages have _/profile/xxxx_ in the url, so they are sometimes referred to as profile pages,
